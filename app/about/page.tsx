@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { CtaBand, PageIntro, SectionHeading } from "@/components/ui";
 import { SectionNav } from "@/components/section-nav";
+import { VideoPlayer } from "@/components/video-player";
 import { school, values } from "@/lib/site";
 
 export const metadata = {
@@ -150,6 +151,13 @@ export default function AboutPage() {
                   </p>
                 </article>
               ))}
+            </div>
+          </section>
+          {/* Film */}
+          <section className="scroll-mt-28 mt-16 sm:mt-20 border-t border-brand/10 pt-14 sm:pt-16">
+            <SectionHeading eyebrow="Film" title="A short film about Sri Gurukula." lede="The admission film, as shown to visiting families." />
+            <div className="mt-8 max-w-3xl">
+              <VideoPlayer src="/video/admission-film.mp4" poster="/video/admission-film.jpg" caption="Sri Gurukula admission film" />
             </div>
           </section>
         </div>

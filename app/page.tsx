@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { CtaBand, Eyebrow, SectionHeading } from "@/components/ui";
+import { VideoPlayer } from "@/components/video-player";
 import { eventPhotos, facilities, programs, school, stats, values } from "@/lib/site";
 
 export default function Home() {
@@ -181,6 +182,18 @@ export default function Home() {
               </figure>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Campus film */}
+      <section className="bg-white">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:py-20 grid lg:grid-cols-[1fr_1.4fr] gap-10 lg:gap-16 items-center">
+          <SectionHeading
+            eyebrow="Campus film"
+            title="See the school in motion."
+            lede="Two minutes inside the classrooms, grounds and stages of Sri Gurukula. Press play; nothing loads until you do."
+          />
+          <VideoPlayer src="/video/campus-film.mp4" poster="/video/campus-film.jpg" caption="Sri Gurukula campus film" />
         </div>
       </section>
 
