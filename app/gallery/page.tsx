@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { CtaBand, PageIntro } from "@/components/ui";
-import { eventPhotos, gallery } from "@/lib/site";
+import { eventPhotos } from "@/lib/site";
+import { galleryPhotos } from "@/lib/gallery";
 
 export const metadata = {
   title: "Gallery",
@@ -8,7 +9,7 @@ export const metadata = {
 };
 
 export default function GalleryPage() {
-  const shots = [...eventPhotos.map((p) => ({ src: p.src, alt: p.alt })), ...gallery];
+  const shots = [...eventPhotos.map((p) => ({ src: p.src, alt: p.alt })), ...galleryPhotos];
   return (
     <>
       <PageIntro

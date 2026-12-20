@@ -167,15 +167,6 @@ export const sports = [
   "Yoga",
 ];
 
-const galleryFiles = [
-  "01", "02", "03", "05", "07", "08", "10", "11", "12", "13", "14", "15", "17", "18",
-];
-
-export const gallery = galleryFiles.map((n, i) => ({
-  src: `/images/gallery-${n}.jpg`,
-  alt: `Life at Sri Gurukula, campus photograph ${i + 1}`,
-}));
-
 export const eventPhotos = [
   {
     src: "/images/performance-dance.jpg",

@@ -37,7 +37,7 @@ export default function ResidentialPage() {
               />
               <div className="relative mt-8 overflow-hidden rounded-sm aspect-[4/3]">
                 <Image
-                  src="/images/gallery-01.jpg"
+                  src="/images/gallery/Campus/img-20231223-wa0019.jpg.jpeg.jpg"
                   alt="Students at Sri Gurukula"
                   fill
                   sizes="(min-width: 1024px) 45vw, 100vw"
