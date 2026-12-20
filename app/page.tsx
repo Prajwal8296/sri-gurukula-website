@@ -39,7 +39,7 @@ export default function Home() {
               {stats.map((s) => (
                 <div key={s.label}>
                   <dt className="text-[11px] uppercase tracking-wider text-ink/50">{s.label}</dt>
-                  <dd className="font-display text-2xl text-brand">{s.value}</dd>
+                  <dd className="font-display text-2xl text-brand tabular-nums">{s.value}</dd>
                 </div>
               ))}
             </dl>
@@ -66,7 +66,7 @@ export default function Home() {
 
       {/* Intro */}
       <section className="bg-mist">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:py-20 grid lg:grid-cols-[1fr_1.1fr] gap-10 lg:gap-16">
+        <div className="reveal mx-auto max-w-7xl px-4 py-16 sm:py-20 grid lg:grid-cols-[1fr_1.1fr] gap-10 lg:gap-16">
           <SectionHeading
             eyebrow="Welcome"
             title="A gurukula that keeps the values and loses the dust."
@@ -92,7 +92,7 @@ export default function Home() {
 
       {/* Programmes */}
       <section className="bg-white">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:py-20">
+        <div className="reveal mx-auto max-w-7xl px-4 py-16 sm:py-20">
           <SectionHeading
             eyebrow="Programmes"
             title="One campus, two ways to belong."
@@ -100,7 +100,7 @@ export default function Home() {
           />
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             {programs.map((p) => (
-              <article key={p.name} className="group border border-brand/10 rounded-sm bg-white p-7 flex flex-col hover:border-brand/30 hover:shadow-lg hover:shadow-brand/5 transition-all">
+              <article key={p.name} className="group border border-brand/10 rounded-sm bg-white p-7 flex flex-col hover:border-brand/30 hover:shadow-lg hover:shadow-brand/5 transition-[border-color,box-shadow]">
                 <div className="h-12 w-12 flex items-center justify-center rounded-full bg-mist">
                   <Image src={p.icon} alt="" width={32} height={32} className="h-7 w-7 object-contain" />
                 </div>
@@ -118,7 +118,7 @@ export default function Home() {
 
       {/* Values */}
       <section className="bg-forest text-white">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:py-20">
+        <div className="reveal mx-auto max-w-7xl px-4 py-16 sm:py-20">
           <SectionHeading
             light
             eyebrow="Our value system"
@@ -145,7 +145,7 @@ export default function Home() {
 
       {/* Facilities */}
       <section className="bg-white">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:py-20">
+        <div className="reveal mx-auto max-w-7xl px-4 py-16 sm:py-20">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <SectionHeading eyebrow="Facilities" title="Everything a growing child needs, on one campus." />
             <Link href="/residential" className="text-sm font-medium text-brand hover:text-accent-strong transition-colors pb-1">
@@ -165,7 +165,7 @@ export default function Home() {
 
       {/* Life in pictures */}
       <section className="bg-mist">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:py-20">
+        <div className="reveal mx-auto max-w-7xl px-4 py-16 sm:py-20">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <SectionHeading eyebrow="Life at Gurukula" title="Stages, fields, classrooms, hostels." />
             <Link href="/gallery" className="text-sm font-medium text-brand hover:text-accent-strong transition-colors pb-1">
@@ -187,7 +187,7 @@ export default function Home() {
 
       {/* Campus film */}
       <section className="bg-white">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:py-20 grid lg:grid-cols-[1fr_1.4fr] gap-10 lg:gap-16 items-center">
+        <div className="reveal mx-auto max-w-7xl px-4 py-16 sm:py-20 grid lg:grid-cols-[1fr_1.4fr] gap-10 lg:gap-16 items-center">
           <SectionHeading
             eyebrow="Campus film"
             title="See the school in motion."

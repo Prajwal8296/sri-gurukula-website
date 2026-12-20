@@ -12,7 +12,7 @@ const transport = [
   { title: "Well-maintained buses", text: "Clean, comfortable and regularly serviced vehicles." },
   { title: "Experienced drivers", text: "Trained and responsible drivers on every route." },
   { title: "Lady attendant on board", text: "Extra safety and care for younger students." },
-  { title: "GPS tracking", text: "Real-time tracking for parents' peace of mind." },
+  { title: "GPS tracking", text: "Real-time tracking for parents’ peace of mind." },
   { title: "Wide coverage", text: "Transport available across multiple routes." },
 ];
 

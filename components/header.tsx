@@ -109,7 +109,7 @@ export function Header() {
                 {hasChildren ? (
                   <div
                     id={`menu-${item.label.toLowerCase().replace(/\W+/g, "-")}`}
-                    className={`absolute left-0 top-full pt-2 transition-all duration-200 ${
+                    className={`absolute left-0 top-full pt-2 transition-[opacity,transform,visibility] duration-200 ${
                       isOpen ? "visible opacity-100 translate-y-0" : "invisible opacity-0 translate-y-1"
                     }`}
                   >

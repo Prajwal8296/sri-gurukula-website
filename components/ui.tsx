@@ -62,7 +62,7 @@ export function PageIntro({
 
 export function CtaBand() {
   return (
-    <section className="bg-brand">
+    <section className="on-dark bg-brand">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:py-16 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
         <div>
           <Eyebrow tone="dark">Admissions open</Eyebrow>

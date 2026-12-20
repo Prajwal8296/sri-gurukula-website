@@ -107,7 +107,7 @@ export default function BeyondPage() {
           <SectionHeading
             eyebrow="21st century skill club"
             title="Preparing students for the future, not just the exam."
-            lede="Robotics, debate, public speaking, innovation projects and leadership training develop the four C's and more."
+            lede="Robotics, debate, public speaking, innovation projects and leadership training develop the four C’s and more."
           />
           <ul className="grid sm:grid-cols-2 gap-3 content-start">
             {skills.map((s) => (

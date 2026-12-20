@@ -20,7 +20,7 @@ const mission = [
 
 const sections = [
   { id: "vision", label: "Vision & Mission" },
-  { id: "chairman", label: "Chairman's Message" },
+  { id: "chairman", label: "Chairman’s Message" },
   { id: "values", label: "Value System" },
 ];
 
@@ -100,7 +100,7 @@ export default function AboutPage() {
               <div>
                 <p className="flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.22em] text-gold">
                   <span className="inline-block h-px w-8 bg-gold" aria-hidden="true" />
-                  Chairman&apos;s message
+                  Chairman’s message
                 </p>
                 <h2 className="mt-4 font-display text-3xl leading-tight">Mrs. Bhavya Meghraj</h2>
                 <p className="mt-2 text-xs uppercase tracking-widest text-white/70">Founder Trustee Chairman</p>

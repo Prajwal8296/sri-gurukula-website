@@ -60,7 +60,7 @@ export default function GalleryPage({
       <PageIntro
         eyebrow="Gallery"
         title="Real days, real children, real campus."
-        lede="A selection from the school's own photographs: performances, sports, classrooms and everyday campus life."
+        lede="A selection from the school’s own photographs: performances, sports, classrooms and everyday campus life."
       />
       <section className="bg-white">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:py-16">

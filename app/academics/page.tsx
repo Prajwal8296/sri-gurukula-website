@@ -33,7 +33,7 @@ const curriculumFeatures = [
 ];
 
 const carePillars = [
-  { title: "Personal attention", text: "Individual focus on each student's learning needs, small-group guidance and regular teacher-student interaction." },
+  { title: "Personal attention", text: "Individual focus on each student’s learning needs, small-group guidance and regular teacher-student interaction." },
   { title: "Academic support", text: "Extra classes for concept clarity, doubt-solving sessions and continuous progress monitoring." },
   { title: "Emotional care", text: "Approachable teachers, stress-management guidance and a safe, supportive environment." },
   { title: "Residential care", text: "For hostel students: supervised study hours, caring wardens and a structured daily routine." },

@@ -13,7 +13,7 @@ const quickLinks = [
 
 export function Footer() {
   return (
-    <footer className="bg-forest text-white">
+    <footer className="on-dark bg-forest text-white">
       <div className="mx-auto max-w-7xl px-4 py-14 grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <Image

@@ -28,7 +28,7 @@ export const nav: NavItem[] = [
     href: "/about",
     children: [
       { label: "Vision & Mission", href: "/about#vision" },
-      { label: "Chairman's Message", href: "/about#chairman" },
+      { label: "Chairman’s Message", href: "/about#chairman" },
       { label: "Value System", href: "/about#values" },
     ],
   },
