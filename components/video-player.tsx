@@ -21,7 +21,6 @@ export function VideoPlayer({
     if (!dialog) return;
     if (open && !dialog.open) dialog.showModal();
     if (!open && dialog.open) dialog.close();
-    if (!open) playRef.current?.focus();
   }, [open]);
 
   return (
@@ -54,7 +53,10 @@ export function VideoPlayer({
 
       <dialog
         ref={dialogRef}
-        onClose={() => setOpen(false)}
+        onClose={() => {
+          setOpen(false);
+          playRef.current?.focus({ preventScroll: true });
+        }}
         onClick={(e) => {
           if (e.target === dialogRef.current) dialogRef.current?.close();
         }}

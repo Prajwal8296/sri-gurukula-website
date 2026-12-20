@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
 import { school, nav } from "@/lib/site";
@@ -29,7 +30,7 @@ export function SideDrawer({ open, onClose }: { open: boolean; onClose: () => vo
     if (!open) return;
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    closeRef.current?.focus();
+    closeRef.current?.focus({ preventScroll: true });
 
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -44,6 +45,12 @@ export function SideDrawer({ open, onClose }: { open: boolean; onClose: () => vo
       if (!els.length) return;
       const first = els[0];
       const last = els[els.length - 1];
+      // If focus escaped the dialog (e.g. it sits on <body>), pull it back in.
+      if (!panelRef.current.contains(document.activeElement)) {
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+        return;
+      }
       if (e.shiftKey && document.activeElement === first) {
         e.preventDefault();
         last.focus();
@@ -65,7 +72,8 @@ export function SideDrawer({ open, onClose }: { open: boolean; onClose: () => vo
 
   if (!open) return null;
 
-  return (
+  return createPortal(
+    (
     <div className="fixed inset-0 z-[60] xl:hidden">
       <div
         className="absolute inset-0 bg-black/40 motion-safe:animate-[fade-in_200ms_ease-out]"
@@ -153,5 +161,7 @@ export function SideDrawer({ open, onClose }: { open: boolean; onClose: () => vo
         </div>
       </div>
     </div>
+    ),
+    document.body
   );
 }

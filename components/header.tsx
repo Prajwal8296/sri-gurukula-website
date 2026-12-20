@@ -173,7 +173,7 @@ export function Header() {
         open={open}
         onClose={() => {
           setOpen(false);
-          menuButtonRef.current?.focus();
+          menuButtonRef.current?.focus({ preventScroll: true });
         }}
       />
     </header>
