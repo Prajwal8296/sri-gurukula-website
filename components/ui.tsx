@@ -76,7 +76,7 @@ export function CtaBand() {
         <div className="flex flex-wrap gap-3 shrink-0">
           <Link
             href="/admissions"
-            className="inline-flex items-center h-12 px-6 rounded-full bg-accent-strong text-white text-sm font-medium hover:bg-[#9a3412] transition-colors"
+            className="inline-flex items-center h-12 px-6 rounded-full bg-accent-strong text-white text-sm font-medium hover:bg-accent-deep transition-colors"
           >
             Admission Enquiry
           </Link>

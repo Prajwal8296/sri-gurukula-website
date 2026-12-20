@@ -7,6 +7,7 @@
   --brand-strong: #4c1220;
   --accent: #e8541d;
   --accent-strong: #c2410c;
+  --accent-deep: #9a3412;
   --gold: #e9b44c;
   --forest: #1e4d3f;
   --mist: #f7f3ee;
@@ -19,6 +20,7 @@
   --color-brand-strong: var(--brand-strong);
   --color-accent: var(--accent);
   --color-accent-strong: var(--accent-strong);
+  --color-accent-deep: var(--accent-deep);
   --color-gold: var(--gold);
   --color-forest: var(--forest);
   --color-mist: var(--mist);

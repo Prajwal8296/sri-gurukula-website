@@ -51,7 +51,7 @@ export default function AdmissionsPage() {
             </div>
           </div>
 
-          <div id="enquiry" className="scroll-mt-28">
+          <div id="enquiry" className="block">
             <div className="border border-brand/10 rounded-sm p-6 sm:p-8 bg-mist">
               <SectionHeading eyebrow="Admission enquiry" title="Tell us about your child." />
               <div className="mt-6">

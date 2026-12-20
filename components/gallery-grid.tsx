@@ -23,8 +23,7 @@ export function GalleryGrid({ photos }: { photos: GalleryPhoto[] }) {
   };
 
   const move = (delta: number) => {
-    if (index === null) return;
-    setIndex((index + delta + photos.length) % photos.length);
+    setIndex((i) => (i === null ? i : (i + delta + photos.length) % photos.length));
   };
 
   const current = index === null ? null : photos[index];
@@ -68,6 +67,15 @@ export function GalleryGrid({ photos }: { photos: GalleryPhoto[] }) {
           if (e.target === dialogRef.current) dialogRef.current?.close();
         }}
         aria-label={current ? current.alt : "Photo viewer"}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowRight") {
+            e.preventDefault();
+            move(1);
+          } else if (e.key === "ArrowLeft") {
+            e.preventDefault();
+            move(-1);
+          }
+        }}
         className="m-auto w-[min(72rem,94vw)] rounded-sm bg-black p-0 text-white backdrop:bg-black/85"
       >
         {current ? (

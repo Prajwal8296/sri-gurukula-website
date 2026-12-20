@@ -26,7 +26,7 @@ export default function ResidentialPage() {
       />
 
       {/* Hostel */}
-      <section id="hostel" className="bg-white scroll-mt-28">
+      <section id="hostel" className="bg-white">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:py-20">
           <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-start">
             <div>
@@ -65,7 +65,7 @@ export default function ResidentialPage() {
       </section>
 
       {/* Transportation */}
-      <section id="transport" className="bg-mist scroll-mt-28">
+      <section id="transport" className="bg-mist">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:py-20">
           <div className="flex items-center gap-4">
             <Image src="/images/icon-bus.png" alt="" width={48} height={48} className="h-12 w-12 object-contain" />

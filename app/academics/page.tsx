@@ -64,7 +64,7 @@ export default function AcademicsPage() {
 
         <div className="min-w-0 pt-10 sm:pt-16 space-y-16 sm:space-y-20">
           {/* Curriculum */}
-          <section id="curriculum" className="scroll-mt-28">
+          <section id="curriculum" className="block">
             <SectionHeading
               eyebrow="Curriculum"
               title="Key academic features."
@@ -100,7 +100,7 @@ export default function AcademicsPage() {
           </section>
 
           {/* Learning system */}
-          <section id="learning" className="scroll-mt-28 border-t border-brand/10 pt-14 sm:pt-16">
+          <section id="learning" className="border-t border-brand/10 pt-14 sm:pt-16">
             <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
               <div>
                 <SectionHeading eyebrow="Learning system" title="Every day has a shape: study, practice, play, rest." />
@@ -123,7 +123,7 @@ export default function AcademicsPage() {
           </section>
 
           {/* Education care */}
-          <section id="care" className="scroll-mt-28 border-t border-brand/10 pt-14 sm:pt-16">
+          <section id="care" className="border-t border-brand/10 pt-14 sm:pt-16">
             <SectionHeading
               eyebrow="Education care"
               title="Education that looks after the whole child."
@@ -140,7 +140,7 @@ export default function AcademicsPage() {
           </section>
 
           {/* Teacher relation */}
-          <section id="teachers" className="scroll-mt-28">
+          <section id="teachers" className="block">
             <div className="bg-forest text-white rounded-sm p-7 sm:p-10 grid lg:grid-cols-[1fr_1.2fr] gap-8 lg:gap-12">
               <div>
                 <p className="flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.22em] text-gold">
@@ -174,7 +174,7 @@ export default function AcademicsPage() {
           </section>
 
           {/* Interactive classrooms */}
-          <section id="classrooms" className="scroll-mt-28 border-t border-brand/10 pt-14 sm:pt-16">
+          <section id="classrooms" className="border-t border-brand/10 pt-14 sm:pt-16">
             <div className="grid lg:grid-cols-2 gap-10 lg:gap-16">
               <SectionHeading
                 eyebrow="Interactive classrooms"
@@ -190,7 +190,7 @@ export default function AcademicsPage() {
           </section>
 
           {/* Projects, values, skill club */}
-          <section id="projects" className="scroll-mt-28 border-t border-brand/10 pt-14 sm:pt-16">
+          <section id="projects" className="border-t border-brand/10 pt-14 sm:pt-16">
             <div className="grid gap-6 lg:grid-cols-3">
               <article className="bg-mist rounded-sm p-7">
                 <h2 className="font-display text-2xl text-brand-strong">Project work</h2>

@@ -67,7 +67,7 @@ export default function AboutPage() {
         </div>
         <div className="min-w-0">
           {/* Vision & mission */}
-          <section id="vision" className="scroll-mt-28 pt-10 sm:pt-16">
+          <section id="vision" className="pt-10 sm:pt-16">
             <SectionHeading
               eyebrow="Vision & mission"
               title="Confident individuals, shaped by holistic education and strong values."
@@ -95,7 +95,7 @@ export default function AboutPage() {
           </section>
 
           {/* Chairman */}
-          <section id="chairman" className="scroll-mt-28 mt-16 sm:mt-20">
+          <section id="chairman" className="mt-16 sm:mt-20">
             <div className="bg-forest text-white rounded-sm p-7 sm:p-10 grid gap-8 lg:grid-cols-[1fr_1.3fr]">
               <div>
                 <p className="flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.22em] text-gold">
@@ -124,7 +124,7 @@ export default function AboutPage() {
           </section>
 
           {/* Values */}
-          <section id="values" className="scroll-mt-28 mt-16 sm:mt-20">
+          <section id="values" className="mt-16 sm:mt-20">
             <SectionHeading
               eyebrow="Value system"
               title="VIDYA, SADVIDYA, GANDHARI VIDYA."
@@ -154,7 +154,7 @@ export default function AboutPage() {
             </div>
           </section>
           {/* Film */}
-          <section className="scroll-mt-28 mt-16 sm:mt-20 border-t border-brand/10 pt-14 sm:pt-16">
+          <section className="mt-16 sm:mt-20 border-t border-brand/10 pt-14 sm:pt-16">
             <SectionHeading eyebrow="Film" title="A short film about Sri Gurukula." lede="The admission film, as shown to visiting families." />
             <div className="mt-8 max-w-3xl">
               <VideoPlayer src="/video/admission-film.mp4" poster="/video/admission-film.jpg" caption="Sri Gurukula admission film" />

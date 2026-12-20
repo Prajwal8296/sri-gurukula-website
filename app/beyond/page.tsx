@@ -36,7 +36,7 @@ export default function BeyondPage() {
       />
 
       {/* Sports */}
-      <section id="sports" className="bg-white scroll-mt-28">
+      <section id="sports" className="bg-white">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:py-20">
           <SectionHeading
             eyebrow="10+ sports options"
@@ -74,7 +74,7 @@ export default function BeyondPage() {
       </section>
 
       {/* Arts */}
-      <section id="arts" className="bg-mist scroll-mt-28">
+      <section id="arts" className="bg-mist">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:py-20 grid lg:grid-cols-2 gap-10 lg:gap-16 items-start">
           <div>
             <SectionHeading
@@ -102,7 +102,7 @@ export default function BeyondPage() {
       </section>
 
       {/* Skill club */}
-      <section id="skills" className="bg-white scroll-mt-28">
+      <section id="skills" className="bg-white">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:py-20 grid lg:grid-cols-[1fr_1.1fr] gap-10 lg:gap-16">
           <SectionHeading
             eyebrow="21st century skill club"

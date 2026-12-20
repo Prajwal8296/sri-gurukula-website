@@ -53,6 +53,7 @@ export function VideoPlayer({
 
       <dialog
         ref={dialogRef}
+        aria-label={caption}
         onClose={() => {
           setOpen(false);
           playRef.current?.focus({ preventScroll: true });
