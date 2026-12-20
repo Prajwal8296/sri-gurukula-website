@@ -6,6 +6,7 @@ export const school = {
   affiliation: "CBSE Affiliation No. 831045",
   city: "Davangere",
   state: "Karnataka",
+  address: "Lokikere Main Road, Thurchaghatta Village, Davangere – 577 002, Karnataka",
   phones: ["+91 73386 04512", "+91 73386 04513"],
   email: "gurukula.secretary@gmail.com",
   ratio: "1:15",

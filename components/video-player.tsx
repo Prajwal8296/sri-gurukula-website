@@ -2,7 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { motion, useReducedMotion } from "motion/react";
 
+/**
+ * Autoplays (muted) when the section enters the viewport and pauses when it
+ * leaves. Users who prefer reduced motion get a poster with a click-to-play
+ * lightbox instead.
+ */
 export function VideoPlayer({
   src,
   poster,
@@ -12,50 +18,97 @@ export function VideoPlayer({
   poster: string;
   caption: string;
 }) {
-  const [open, setOpen] = useState(false);
+  const reduceMotion = useReducedMotion();
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => setHydrated(true), []);
+  // Branch only after hydration: the server cannot know the motion preference.
+  const prefersReduced = hydrated && reduceMotion === true;
+  const figureRef = useRef<HTMLElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [mounted, setMounted] = useState(false); // has been in view at least once
+  const [inView, setInView] = useState(false);
+  const [lightbox, setLightbox] = useState(false);
   const playRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
+    const el = figureRef.current;
+    if (!el || prefersReduced) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setInView(entry.isIntersecting);
+        if (entry.isIntersecting) setMounted(true);
+      },
+      { threshold: 0.4 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [prefersReduced]);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (inView) video.play().catch(() => {});
+    else video.pause();
+  }, [inView, mounted]);
+
+  useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
-    if (open && !dialog.open) dialog.showModal();
-    if (!open && dialog.open) dialog.close();
-  }, [open]);
+    if (lightbox && !dialog.open) dialog.showModal();
+    if (!lightbox && dialog.open) dialog.close();
+  }, [lightbox]);
 
   return (
-    <figure>
-      <button
-        ref={playRef}
-        type="button"
-        onClick={() => setOpen(true)}
-        aria-label={`Play the campus film: ${caption}`}
-        className="group relative block w-full overflow-hidden rounded-sm aspect-video bg-brand-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2"
-      >
-        <Image
-          src={poster}
-          alt=""
-          fill
-          sizes="(min-width: 1024px) 60vw, 100vw"
-          className="object-cover opacity-90 transition-opacity duration-300 group-hover:opacity-100"
-        />
-        <span className="absolute inset-0 flex items-center justify-center">
-          <span className="flex h-16 w-16 sm:h-20 sm:w-20 items-center justify-center rounded-full bg-white/95 text-brand shadow-xl transition-transform duration-300 group-hover:scale-105">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="ml-1">
-              <path d="M8 5v14l11-7z" />
-            </svg>
+    <figure ref={figureRef}>
+      {prefersReduced ? (
+        <button
+          ref={playRef}
+          type="button"
+          onClick={() => setLightbox(true)}
+          aria-label={`Play the campus film: ${caption}`}
+          className="group relative block w-full overflow-hidden rounded-sm aspect-video bg-brand-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2"
+        >
+          <Image src={poster} alt="" fill sizes="(min-width: 1024px) 60vw, 100vw" className="object-cover opacity-90 transition-opacity duration-300 group-hover:opacity-100" />
+          <span className="absolute inset-0 flex items-center justify-center">
+            <span className="flex h-16 w-16 sm:h-20 sm:w-20 items-center justify-center rounded-full bg-white/95 text-brand shadow-xl transition-transform duration-300 group-hover:scale-105">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="ml-1">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            </span>
           </span>
-        </span>
-        <span className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/70 to-transparent px-4 pb-3 pt-10 text-left text-xs text-white">
-          {caption}
-        </span>
-      </button>
+        </button>
+      ) : (
+        <div className="relative aspect-video overflow-hidden rounded-sm bg-brand-strong">
+          {mounted ? (
+            <motion.video
+              ref={videoRef}
+              src={src}
+              poster={poster}
+              controls
+              muted
+              playsInline
+              preload="metadata"
+              className="h-full w-full object-cover"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.4 }}
+            />
+          ) : (
+            <Image src={poster} alt="" fill sizes="(min-width: 1024px) 60vw, 100vw" className="object-cover" />
+          )}
+        </div>
+      )}
+      <figcaption className="mt-3 text-xs text-ink/50">
+        {caption}
+        {!prefersReduced ? " (plays muted; use the controls to unmute)" : ""}
+      </figcaption>
 
       <dialog
         ref={dialogRef}
         aria-label={caption}
         onClose={() => {
-          setOpen(false);
+          setLightbox(false);
           playRef.current?.focus({ preventScroll: true });
         }}
         onClick={(e) => {
@@ -63,7 +116,7 @@ export function VideoPlayer({
         }}
         className="m-auto w-[min(64rem,94vw)] rounded-sm bg-black p-0 text-white backdrop:bg-black/80 backdrop:backdrop-blur-sm"
       >
-        {open ? (
+        {lightbox ? (
           <div>
             <div className="flex items-center justify-between gap-4 px-4 py-3">
               <p className="text-sm text-white/80">{caption}</p>

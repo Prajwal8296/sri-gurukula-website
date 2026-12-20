@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { CtaBand, Eyebrow, SectionHeading } from "@/components/ui";
 import { VideoPlayer } from "@/components/video-player";
+import { ParallaxImage, Reveal } from "@/components/motion";
 import { eventPhotos, facilities, programs, school, stats, values } from "@/lib/site";
 
 export default function Home() {
@@ -47,16 +48,7 @@ export default function Home() {
 
           <div className="relative">
             <div className="absolute -inset-3 sm:-inset-4 rounded-sm border border-gold/60 translate-x-3 translate-y-3" aria-hidden="true" />
-            <div className="relative overflow-hidden rounded-sm aspect-[4/3] sm:aspect-[3/2]">
-              <Image
-                src="/images/hero-campus.png"
-                alt="Sri Gurukula International Residential School campus building with students assembled in the grounds"
-                fill
-                priority
-                sizes="(min-width: 1024px) 46vw, 100vw"
-                className="object-cover"
-              />
-            </div>
+            <ParallaxImage src="/images/hero-campus.png" alt="Sri Gurukula International Residential School campus building with students assembled in the grounds" className="rounded-sm aspect-[4/3] sm:aspect-[3/2]" />
             <p className="absolute bottom-0 left-0 right-0 sm:-bottom-4 sm:left-auto sm:right-6 bg-brand text-white text-xs sm:text-sm px-4 py-2.5 rounded-sm">
               CBSE Affiliation No. 831045 · {school.city}, {school.state}
             </p>
@@ -66,7 +58,7 @@ export default function Home() {
 
       {/* Intro */}
       <section className="bg-mist">
-        <div className="reveal mx-auto max-w-7xl px-4 py-16 sm:py-20 grid lg:grid-cols-[1fr_1.1fr] gap-10 lg:gap-16">
+        <Reveal className="mx-auto max-w-7xl px-4 py-16 sm:py-20 grid lg:grid-cols-[1fr_1.1fr] gap-10 lg:gap-16">
           <SectionHeading
             eyebrow="Welcome"
             title="A gurukula that keeps the values and loses the dust."
@@ -87,12 +79,12 @@ export default function Home() {
               <span aria-hidden="true">→</span>
             </Link>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* Programmes */}
       <section className="bg-white">
-        <div className="reveal mx-auto max-w-7xl px-4 py-16 sm:py-20">
+        <Reveal className="mx-auto max-w-7xl px-4 py-16 sm:py-20">
           <SectionHeading
             eyebrow="Programmes"
             title="One campus, two ways to belong."
@@ -113,12 +105,12 @@ export default function Home() {
               </article>
             ))}
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* Values */}
       <section className="bg-forest text-white">
-        <div className="reveal mx-auto max-w-7xl px-4 py-16 sm:py-20">
+        <Reveal className="mx-auto max-w-7xl px-4 py-16 sm:py-20">
           <SectionHeading
             light
             eyebrow="Our value system"
@@ -140,12 +132,12 @@ export default function Home() {
               How we practise each value
             </Link>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* Facilities */}
       <section className="bg-white">
-        <div className="reveal mx-auto max-w-7xl px-4 py-16 sm:py-20">
+        <Reveal className="mx-auto max-w-7xl px-4 py-16 sm:py-20">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <SectionHeading eyebrow="Facilities" title="Everything a growing child needs, on one campus." />
             <Link href="/residential" className="text-sm font-medium text-brand hover:text-accent-strong transition-colors pb-1">
@@ -160,12 +152,12 @@ export default function Home() {
               </li>
             ))}
           </ul>
-        </div>
+        </Reveal>
       </section>
 
       {/* Life in pictures */}
       <section className="bg-mist">
-        <div className="reveal mx-auto max-w-7xl px-4 py-16 sm:py-20">
+        <Reveal className="mx-auto max-w-7xl px-4 py-16 sm:py-20">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <SectionHeading eyebrow="Life at Gurukula" title="Stages, fields, classrooms, hostels." />
             <Link href="/gallery" className="text-sm font-medium text-brand hover:text-accent-strong transition-colors pb-1">
@@ -182,19 +174,19 @@ export default function Home() {
               </figure>
             ))}
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* Campus film */}
       <section className="bg-white">
-        <div className="reveal mx-auto max-w-7xl px-4 py-16 sm:py-20 grid lg:grid-cols-[1fr_1.4fr] gap-10 lg:gap-16 items-center">
+        <Reveal className="mx-auto max-w-7xl px-4 py-16 sm:py-20 grid lg:grid-cols-[1fr_1.4fr] gap-10 lg:gap-16 items-center">
           <SectionHeading
             eyebrow="Campus film"
             title="See the school in motion."
             lede="Two minutes inside the classrooms, grounds and stages of Sri Gurukula. Press play; nothing loads until you do."
           />
           <VideoPlayer src="/video/campus-film.mp4" poster="/video/campus-film.jpg" caption="Sri Gurukula campus film" />
-        </div>
+        </Reveal>
       </section>
 
       <CtaBand />

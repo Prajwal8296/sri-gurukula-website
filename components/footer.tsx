@@ -45,9 +45,7 @@ export function Footer() {
         <div>
           <h2 className="font-display text-lg text-gold mb-4">Reach Us</h2>
           <ul className="space-y-3 text-sm text-white/70">
-            <li>
-              {school.city}, {school.state}, India
-            </li>
+            <li>{school.address}</li>
             {school.phones.map((p) => (
               <li key={p}>
                 <a href={`tel:${p.replace(/\s/g, "")}`} className="hover:text-white transition-colors">

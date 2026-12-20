@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { school, nav } from "@/lib/site";
 import { SideDrawer } from "@/components/side-drawer";
+import { ScrollProgress } from "@/components/motion";
 
 function Chevron({ open = false }: { open?: boolean }) {
   return (
@@ -45,7 +46,9 @@ export function Header() {
   }, []);
 
   return (
-    <header ref={headerRef} className="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-brand/10">
+    <>
+      <ScrollProgress />
+      <header ref={headerRef} className="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-brand/10">
       {/* utility bar */}
       <div className="bg-brand text-white text-xs sm:text-[13px]">
         <div className="mx-auto max-w-7xl px-4 h-9 flex items-center justify-between gap-4">
@@ -176,6 +179,7 @@ export function Header() {
           menuButtonRef.current?.focus({ preventScroll: true });
         }}
       />
-    </header>
+      </header>
+    </>
   );
 }

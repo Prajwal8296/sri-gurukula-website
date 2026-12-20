@@ -23,7 +23,7 @@ export default function ContactPage() {
             <div>
               <SectionHeading eyebrow="Reach us" title="Sri Gurukula International Residential School" />
               <address className="mt-5 not-italic text-ink/70 leading-relaxed">
-                {school.city}, {school.state}, India
+                {school.address}
                 <br />
                 <span className="text-xs uppercase tracking-widest text-accent-strong">{school.affiliation}</span>
               </address>
