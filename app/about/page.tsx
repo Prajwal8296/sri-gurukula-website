@@ -102,7 +102,7 @@ export default function AboutPage() {
                   Chairman&apos;s message
                 </p>
                 <h2 className="mt-4 font-display text-3xl leading-tight">Mrs. Bhavya Meghraj</h2>
-                <p className="mt-2 text-xs uppercase tracking-widest text-white/50">Founder Trustee Chairman</p>
+                <p className="mt-2 text-xs uppercase tracking-widest text-white/70">Founder Trustee Chairman</p>
               </div>
               <div className="space-y-4 text-white/75 leading-relaxed text-[15px]">
                 <p>

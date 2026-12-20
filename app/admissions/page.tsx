@@ -31,7 +31,7 @@ export default function AdmissionsPage() {
             <ol className="mt-8 space-y-6">
               {steps.map((s) => (
                 <li key={s.n} className="flex gap-5">
-                  <span className="font-display text-lg text-gold shrink-0 w-8">{s.n}</span>
+                  <span className="font-display text-lg text-accent-strong shrink-0 w-8">{s.n}</span>
                   <div>
                     <h3 className="font-medium text-brand-strong">{s.title}</h3>
                     <p className="mt-1 text-sm text-ink/65 leading-relaxed">{s.text}</p>
@@ -44,7 +44,7 @@ export default function AdmissionsPage() {
               <p className="mt-2">
                 {school.phones.join(" · ")}
                 <br />
-                <a href={`mailto:${school.email}`} className="text-brand hover:text-accent transition-colors">
+                <a href={`mailto:${school.email}`} className="text-brand hover:text-accent-strong transition-colors">
                   {school.email}
                 </a>
               </p>

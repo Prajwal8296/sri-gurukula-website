@@ -27,6 +27,10 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://srigurukulainternationalresidentialschool.com"),
 };
 
+export const viewport = {
+  themeColor: "#6e1d2e",
+};
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
@@ -34,8 +38,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${roboto.variable} ${rosarivo.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-full focus:bg-brand focus:px-5 focus:py-3 focus:text-sm focus:font-medium focus:text-white"
+        >
+          Skip to content
+        </a>
         <Header />
-        <main className="flex-1">{children}</main>
+        <main id="main" className="flex-1">{children}</main>
         <Footer />
       </body>
     </html>

@@ -72,7 +72,7 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-white/10">
-        <div className="mx-auto max-w-7xl px-4 h-14 flex flex-wrap items-center justify-between gap-2 text-xs text-white/50">
+        <div className="mx-auto max-w-7xl px-4 h-14 flex flex-wrap items-center justify-between gap-2 text-xs text-white/70">
           <p>© Sri Gurukula International Residential School. All rights reserved.</p>
           <Link href="/contact" className="hover:text-white transition-colors">
             Davangere, Karnataka

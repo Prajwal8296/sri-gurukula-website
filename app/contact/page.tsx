@@ -25,30 +25,30 @@ export default function ContactPage() {
               <address className="mt-5 not-italic text-ink/70 leading-relaxed">
                 {school.city}, {school.state}, India
                 <br />
-                <span className="text-xs uppercase tracking-widest text-accent">{school.affiliation}</span>
+                <span className="text-xs uppercase tracking-widest text-accent-strong">{school.affiliation}</span>
               </address>
             </div>
             <ul className="space-y-3 text-sm">
               {school.phones.map((p) => (
                 <li key={p}>
                   <span className="text-ink/50 mr-2">Phone</span>
-                  <a className="text-brand hover:text-accent transition-colors" href={`tel:${p.replace(/\s/g, "")}`}>
+                  <a className="text-brand hover:text-accent-strong transition-colors" href={`tel:${p.replace(/\s/g, "")}`}>
                     {p}
                   </a>
                 </li>
               ))}
               <li>
                 <span className="text-ink/50 mr-2">Email</span>
-                <a className="text-brand hover:text-accent transition-colors break-all" href={`mailto:${school.email}`}>
+                <a className="text-brand hover:text-accent-strong transition-colors break-all" href={`mailto:${school.email}`}>
                   {school.email}
                 </a>
               </li>
               <li>
                 <span className="text-ink/50 mr-2">Social</span>
-                <a className="text-brand hover:text-accent transition-colors mr-3" href={school.socials.facebook} target="_blank" rel="noreferrer">
+                <a className="text-brand hover:text-accent-strong transition-colors mr-3" href={school.socials.facebook} target="_blank" rel="noreferrer">
                   Facebook
                 </a>
-                <a className="text-brand hover:text-accent transition-colors" href={school.socials.instagram} target="_blank" rel="noreferrer">
+                <a className="text-brand hover:text-accent-strong transition-colors" href={school.socials.instagram} target="_blank" rel="noreferrer">
                   Instagram
                 </a>
               </li>

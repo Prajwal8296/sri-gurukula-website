@@ -73,7 +73,7 @@ export default function AcademicsPage() {
             <div className="mt-8 grid gap-5 sm:grid-cols-2">
               {curriculumFeatures.map((f, i) => (
                 <article key={f.title} className="border border-brand/10 rounded-sm p-6">
-                  <span className="font-display text-sm text-gold">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="font-display text-sm text-accent-strong">{String(i + 1).padStart(2, "0")}</span>
                   <h3 className="mt-2 font-display text-xl text-brand-strong">{f.title}</h3>
                   <ul className="mt-3 space-y-2 text-sm text-ink/65 leading-relaxed">
                     {f.points.map((p) => (

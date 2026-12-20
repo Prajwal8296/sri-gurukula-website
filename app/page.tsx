@@ -23,7 +23,7 @@ export default function Home() {
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 href="/admissions"
-                className="inline-flex items-center h-12 px-6 rounded-full bg-accent text-white text-sm font-medium hover:bg-[#cf4a19] transition-colors"
+                className="inline-flex items-center h-12 px-6 rounded-full bg-accent-strong text-white text-sm font-medium hover:bg-[#9a3412] transition-colors"
               >
                 Admission Enquiry
               </Link>
@@ -81,7 +81,7 @@ export default function Home() {
               play across ten or more sports, perform on real stages, and live in a hostel that runs on routine
               and care. Leadership, confidence and curiosity are treated as part of the syllabus.
             </p>
-            <Link href="/about" className="inline-flex items-center gap-2 text-sm font-medium text-brand hover:text-accent transition-colors pt-2">
+            <Link href="/about" className="inline-flex items-center gap-2 text-sm font-medium text-brand hover:text-accent-strong transition-colors pt-2">
               Read our vision &amp; mission
               <span aria-hidden="true">→</span>
             </Link>
@@ -104,9 +104,9 @@ export default function Home() {
                   <Image src={p.icon} alt="" width={32} height={32} className="h-7 w-7 object-contain" />
                 </div>
                 <h3 className="mt-5 font-display text-2xl text-brand-strong">{p.name}</h3>
-                <p className="mt-1 text-xs uppercase tracking-wider text-accent">{p.grades}</p>
+                <p className="mt-1 text-xs uppercase tracking-wider text-accent-strong">{p.grades}</p>
                 <p className="mt-3 text-sm leading-relaxed text-ink/65 flex-1">{p.detail}</p>
-                <Link href="/academics" className="mt-5 text-sm font-medium text-brand group-hover:text-accent transition-colors">
+                <Link href="/academics" className="mt-5 text-sm font-medium text-brand group-hover:text-accent-strong transition-colors">
                   Explore academics →
                 </Link>
               </article>
@@ -128,9 +128,9 @@ export default function Home() {
             {values.map((v, i) => (
               <article key={v.name} className="border-t border-gold/40 pt-6">
                 <p className="font-display text-3xl text-gold">{v.name}</p>
-                <p className="mt-1 text-xs uppercase tracking-widest text-white/50">{v.meaning}</p>
+                <p className="mt-1 text-xs uppercase tracking-widest text-white/70">{v.meaning}</p>
                 <p className="mt-4 text-sm leading-relaxed text-white/75">{v.summary}</p>
-                <p className="mt-5 text-xs text-white/50">{String(i + 1).padStart(2, "0")} / 03</p>
+                <p className="mt-5 text-xs text-white/70">{String(i + 1).padStart(2, "0")} / 03</p>
               </article>
             ))}
           </div>
@@ -147,7 +147,7 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-4 py-16 sm:py-20">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <SectionHeading eyebrow="Facilities" title="Everything a growing child needs, on one campus." />
-            <Link href="/residential" className="text-sm font-medium text-brand hover:text-accent transition-colors pb-1">
+            <Link href="/residential" className="text-sm font-medium text-brand hover:text-accent-strong transition-colors pb-1">
               Residential life →
             </Link>
           </div>
@@ -167,7 +167,7 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-4 py-16 sm:py-20">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <SectionHeading eyebrow="Life at Gurukula" title="Stages, fields, classrooms, hostels." />
-            <Link href="/gallery" className="text-sm font-medium text-brand hover:text-accent transition-colors pb-1">
+            <Link href="/gallery" className="text-sm font-medium text-brand hover:text-accent-strong transition-colors pb-1">
               Full gallery →
             </Link>
           </div>

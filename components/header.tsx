@@ -145,7 +145,7 @@ export function Header() {
         <div className="flex items-center gap-3">
           <Link
             href="/admissions"
-            className="hidden sm:inline-flex items-center justify-center h-11 px-5 rounded-full bg-accent text-white text-sm font-medium hover:bg-[#cf4a19] transition-colors"
+            className="hidden sm:inline-flex items-center justify-center h-11 px-5 rounded-full bg-accent-strong text-white text-sm font-medium hover:bg-[#9a3412] transition-colors"
           >
             Admission Enquiry
           </Link>
