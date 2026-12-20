@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { school, nav } from "@/lib/site";
+import { SideDrawer } from "@/components/side-drawer";
 
 function Chevron({ open = false }: { open?: boolean }) {
   return (
@@ -25,6 +26,7 @@ export function Header() {
   const [openGroup, setOpenGroup] = useState<string | null>(null);
   const [hovered, setHovered] = useState<string | null>(null);
   const headerRef = useRef<HTMLElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   // Close desktop dropdowns on Escape or outside click.
   useEffect(() => {
@@ -148,10 +150,11 @@ export function Header() {
             Admission Enquiry
           </Link>
           <button
+            ref={menuButtonRef}
             type="button"
             className="xl:hidden inline-flex h-11 w-11 items-center justify-center rounded-full border border-brand/15 text-brand"
             aria-expanded={open}
-            aria-controls="mobile-menu"
+            aria-controls="side-drawer"
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((v) => !v)}
           >
@@ -166,59 +169,13 @@ export function Header() {
         </div>
       </div>
 
-      {/* mobile menu */}
-      {open ? (
-        <div id="mobile-menu" className="xl:hidden border-t border-brand/10 bg-white max-h-[calc(100vh-7rem)] overflow-y-auto">
-          <ul className="mx-auto max-w-7xl px-4 py-4 space-y-1">
-            {nav.map((item) => (
-              <li key={item.label}>
-                {item.children ? (
-                  <>
-                    <button
-                      type="button"
-                      className="w-full flex items-center justify-between px-3 py-3 text-sm font-medium uppercase tracking-wide text-ink"
-                      aria-expanded={openGroup === item.label}
-                      onClick={() => setOpenGroup(openGroup === item.label ? null : item.label)}
-                    >
-                      {item.label}
-                      <Chevron open={openGroup === item.label} />
-                    </button>
-                    {openGroup === item.label ? (
-                      <ul className="pl-4 pb-2">
-                        <li>
-                          <Link href={item.href} className="block px-3 py-2 text-sm text-brand" onClick={() => setOpen(false)}>
-                            Overview
-                          </Link>
-                        </li>
-                        {item.children.map((child) => (
-                          <li key={child.label}>
-                            <Link href={child.href} className="block px-3 py-2 text-sm text-ink/70" onClick={() => setOpen(false)}>
-                              {child.label}
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    ) : null}
-                  </>
-                ) : (
-                  <Link href={item.href} className="block px-3 py-3 text-sm font-medium uppercase tracking-wide text-ink" onClick={() => setOpen(false)}>
-                    {item.label}
-                  </Link>
-                )}
-              </li>
-            ))}
-            <li className="pt-2">
-              <Link
-                href="/admissions"
-                className="flex items-center justify-center h-12 rounded-full bg-accent text-white text-sm font-medium"
-                onClick={() => setOpen(false)}
-              >
-                Admission Enquiry
-              </Link>
-            </li>
-          </ul>
-        </div>
-      ) : null}
+      <SideDrawer
+        open={open}
+        onClose={() => {
+          setOpen(false);
+          menuButtonRef.current?.focus();
+        }}
+      />
     </header>
   );
 }

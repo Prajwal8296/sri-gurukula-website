@@ -6,6 +6,7 @@
   --brand: #6e1d2e;
   --brand-strong: #4c1220;
   --accent: #e8541d;
+  --accent-strong: #c2410c;
   --gold: #e9b44c;
   --forest: #1e4d3f;
   --mist: #f7f3ee;
@@ -17,6 +18,7 @@
   --color-brand: var(--brand);
   --color-brand-strong: var(--brand-strong);
   --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
   --color-gold: var(--gold);
   --color-forest: var(--forest);
   --color-mist: var(--mist);
@@ -46,6 +48,24 @@ h1, h2, h3, .font-display {
 
 .prose-gurukula p {
   text-wrap: pretty;
+}
+
+@keyframes drawer-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
