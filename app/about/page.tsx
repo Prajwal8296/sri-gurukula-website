@@ -2,8 +2,8 @@ import Image from "next/image";
 import { CtaBand, PageIntro, SectionHeading } from "@/components/ui";
 import { SectionNav } from "@/components/section-nav";
 import { VideoPlayer } from "@/components/video-player";
-import { getContent } from "@/lib/content/store";
-import { listMedia } from "@/lib/content/media";
+import { getCachedContent as getContent } from "@/lib/content/store";
+import { listCachedMedia as listMedia } from "@/lib/content/media";
 
 export const metadata = {
   title: "About Us",

@@ -1,4 +1,7 @@
 import { connection } from "next/server";
+
+// Admin pages render per request; blocking prerender is fine here.
+export const instant = false;
 import { listMedia } from "@/lib/content/media";
 import { MediaManager } from "@/components/admin/media-manager";
 

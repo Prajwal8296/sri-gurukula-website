@@ -3,8 +3,8 @@ import Link from "next/link";
 import { CtaBand, Eyebrow, SectionHeading } from "@/components/ui";
 import { VideoPlayer } from "@/components/video-player";
 import { ParallaxImage, Reveal } from "@/components/motion";
-import { getContent } from "@/lib/content/store";
-import { listMedia } from "@/lib/content/media";
+import { getCachedContent as getContent } from "@/lib/content/store";
+import { listCachedMedia as listMedia } from "@/lib/content/media";
 
 export default async function Home() {
   const { content } = await getContent();

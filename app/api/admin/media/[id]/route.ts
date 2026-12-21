@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { z } from "zod";
 import { deleteMedia, updateMedia } from "@/lib/content/media";
 import { isSameOrigin } from "@/lib/http";
@@ -19,6 +20,10 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
   if (!patch.success) return NextResponse.json({ error: "Invalid patch" }, { status: 400 });
 
   const entry = await updateMedia(id, patch.data);
+  if (entry) {
+    revalidateTag("site-media", { expire: 0 });
+    revalidatePath("/gallery");
+  }
   if (!entry) return NextResponse.json({ error: "Not found" }, { status: 404 });
   return NextResponse.json({ media: entry });
 }
@@ -28,5 +33,7 @@ export async function DELETE(request: Request, { params }: { params: Promise<{ i
 
   const { id } = await params;
   const result = await deleteMedia(id);
+  revalidateTag("site-media", { expire: 0 });
+  revalidatePath("/gallery");
   return NextResponse.json(result);
 }

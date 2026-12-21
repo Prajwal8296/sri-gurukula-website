@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { getContent, saveContent } from "@/lib/content/store";
 import { isSameOrigin } from "@/lib/http";
 
@@ -19,6 +19,7 @@ export async function PUT(request: Request) {
   const result = await saveContent(patch);
   if (!result.ok) return NextResponse.json({ errors: result.errors }, { status: 422 });
 
+  revalidateTag("site-content", { expire: 0 });
   revalidatePath("/", "layout");
   return NextResponse.json({ ok: true, content: result.content });
 }

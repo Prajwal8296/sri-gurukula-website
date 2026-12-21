@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { CtaBand, PageIntro } from "@/components/ui";
 import { GalleryGrid } from "@/components/gallery-grid";
-import { listMedia } from "@/lib/content/media";
+import { listCachedMedia as listMedia } from "@/lib/content/media";
 import { galleryPhotos } from "@/lib/gallery";
 
 export const metadata = {

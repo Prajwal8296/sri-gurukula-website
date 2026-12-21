@@ -1,4 +1,5 @@
 import { promises as fs } from "node:fs";
+import { cacheTag } from "next/cache";
 import path from "node:path";
 import { contentSchema, type Content } from "./schema";
 import { defaultContent } from "./defaults";
@@ -87,4 +88,11 @@ export async function writeJsonAtomic(file: string, value: unknown): Promise<voi
     await fs.rm(file, { force: true });
     await fs.rename(tmp, file);
   }
+}
+
+/** Cached read for public pages. Invalidated by revalidateTag("site-content"). */
+export async function getCachedContent(): Promise<ContentRead> {
+  "use cache";
+  cacheTag("site-content");
+  return getContent();
 }

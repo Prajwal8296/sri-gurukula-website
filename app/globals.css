@@ -24,8 +24,9 @@
   --color-gold: var(--gold);
   --color-forest: var(--forest);
   --color-mist: var(--mist);
-  --font-sans: var(--font-roboto);
-  --font-display: var(--font-rosarivo);
+  /* Brand fonts when installed; solid system fallbacks so builds and the school machine never need the internet. */
+  --font-sans: "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Rosarivo", Georgia, "Times New Roman", serif;
 }
 
 html {

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { getContent } from "@/lib/content/store";
+import { getCachedContent as getContent } from "@/lib/content/store";
 
 const quickLinks = [
   { label: "Vision & Mission", href: "/about" },

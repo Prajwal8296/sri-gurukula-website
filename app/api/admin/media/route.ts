@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { addMedia, listMedia } from "@/lib/content/media";
 import { validateUpload } from "@/lib/content/upload";
 import { isSameOrigin } from "@/lib/http";
@@ -31,5 +32,9 @@ export async function POST(request: Request) {
     );
   }
 
+  if (uploaded.length) {
+    revalidateTag("site-media", { expire: 0 });
+    revalidatePath("/gallery");
+  }
   return NextResponse.json({ uploaded, rejected }, { status: uploaded.length ? 201 : 400 });
 }

@@ -1,6 +1,6 @@
 import { EnquiryForm } from "@/components/enquiry-form";
 import { PageIntro, SectionHeading } from "@/components/ui";
-import { getContent } from "@/lib/content/store";
+import { getCachedContent as getContent } from "@/lib/content/store";
 
 export const metadata = {
   title: "Contact Us",

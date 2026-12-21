@@ -2,6 +2,7 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
+import { cacheTag } from "next/cache";
 import { writeJsonAtomic } from "./store";
 
 export const mediaEntrySchema = z.object({
@@ -99,4 +100,11 @@ export async function deleteMedia(id: string): Promise<{ removedFile: boolean }>
     .catch(() => false);
   await writeJsonAtomic(indexFile(), index.filter((e) => e.id !== id));
   return { removedFile };
+}
+
+/** Cached read for public pages. Invalidated by revalidateTag("site-media"). */
+export async function listCachedMedia(): Promise<MediaEntry[]> {
+  "use cache";
+  cacheTag("site-media");
+  return listMedia();
 }

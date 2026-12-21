@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { CtaBand, PageIntro, SectionHeading } from "@/components/ui";
-import { getContent } from "@/lib/content/store";
+import { getCachedContent as getContent } from "@/lib/content/store";
 
 export const metadata = {
   title: "Beyond Academics",
