@@ -72,7 +72,7 @@ export function Header() {
           <Image src="/images/logo.png" alt="Sri Gurukula International Residential School" width={1600} height={413} className="h-10 sm:h-12 w-auto" priority />
         </Link>
 
-        <nav className="hidden xl:flex items-center gap-1" aria-label="Main">
+        <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1" aria-label="Main">
           {nav.map((item) => {
             const hasChildren = Boolean(item.children?.length);
             const isOpen = openGroup === item.label || hovered === item.label;
@@ -95,7 +95,7 @@ export function Header() {
                       setHovered(null);
                       setOpenGroup(openGroup === item.label ? null : item.label);
                     }}
-                    className="flex items-center gap-1 px-3 py-2 text-[13px] font-medium uppercase tracking-wide text-ink hover:text-brand transition-colors"
+                    className="flex items-center gap-1 px-2 py-2 text-xs xl:px-3 xl:text-[13px] font-medium uppercase tracking-wide text-ink hover:text-brand transition-colors"
                   >
                     {item.label}
                     <Chevron open={isOpen} />
@@ -103,7 +103,7 @@ export function Header() {
                 ) : (
                   <Link
                     href={item.href}
-                    className="flex items-center gap-1 px-3 py-2 text-[13px] font-medium uppercase tracking-wide text-ink hover:text-brand transition-colors"
+                    className="flex items-center gap-1 px-2 py-2 text-xs xl:px-3 xl:text-[13px] font-medium uppercase tracking-wide text-ink hover:text-brand transition-colors"
                   >
                     {item.label}
                   </Link>
@@ -148,14 +148,14 @@ export function Header() {
         <div className="flex items-center gap-3">
           <Link
             href="/admissions"
-            className="hidden sm:inline-flex items-center justify-center h-11 px-5 rounded-full bg-accent-strong text-white text-sm font-medium hover:bg-accent-deep transition-colors"
+            className="hidden sm:inline-flex lg:hidden xl:inline-flex items-center justify-center h-11 px-5 rounded-full bg-accent-strong text-white text-sm font-medium hover:bg-accent-deep transition-colors"
           >
             Admission Enquiry
           </Link>
           <button
             ref={menuButtonRef}
             type="button"
-            className="xl:hidden inline-flex h-11 w-11 items-center justify-center rounded-full border border-brand/15 text-brand"
+            className="lg:hidden inline-flex h-11 w-11 items-center justify-center rounded-full border border-brand/15 text-brand"
             aria-expanded={open}
             aria-controls="side-drawer"
             aria-label={open ? "Close menu" : "Open menu"}

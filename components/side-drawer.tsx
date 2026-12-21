@@ -62,7 +62,7 @@ export function SideDrawer({ open, onClose }: { open: boolean; onClose: () => vo
       {open ? (
         <motion.div
           key="drawer"
-          className="fixed inset-0 z-[60] xl:hidden"
+          className="fixed inset-0 z-[60] lg:hidden"
           initial={reduceMotion ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={reduceMotion ? undefined : { opacity: 0 }}
