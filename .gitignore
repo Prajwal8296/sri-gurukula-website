@@ -43,3 +43,6 @@ next-env.d.ts
 # local QA artifacts
 /shots
 /.superpowers
+
+# compiled tests
+/test-build
