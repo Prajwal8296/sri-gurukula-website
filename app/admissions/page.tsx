@@ -1,6 +1,6 @@
 import { EnquiryForm } from "@/components/enquiry-form";
 import { PageIntro, SectionHeading } from "@/components/ui";
-import { school } from "@/lib/site";
+import { getContent } from "@/lib/content/store";
 
 export const metadata = {
   title: "Admissions",
@@ -15,7 +15,9 @@ const steps = [
   { n: "04", title: "Complete admission", text: "The office walks you through the paperwork, fees and joining date. Hostel places are confirmed with the warden." },
 ];
 
-export default function AdmissionsPage() {
+export default async function AdmissionsPage() {
+  const { content } = await getContent();
+  const { school } = content;
   return (
     <>
       <PageIntro

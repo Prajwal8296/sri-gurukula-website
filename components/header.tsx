@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { school, nav } from "@/lib/site";
+import { nav } from "@/lib/site";
 import { SideDrawer } from "@/components/side-drawer";
 import { ScrollProgress } from "@/components/motion";
 
@@ -22,7 +22,7 @@ function Chevron({ open = false }: { open?: boolean }) {
   );
 }
 
-export function Header() {
+export function Header({ contact }: { contact: { phones: string[]; email: string } }) {
   const [open, setOpen] = useState(false);
   const [openGroup, setOpenGroup] = useState<string | null>(null);
   const [hovered, setHovered] = useState<string | null>(null);
@@ -53,15 +53,18 @@ export function Header() {
       <div className="bg-brand text-white text-xs sm:text-[13px]">
         <div className="mx-auto max-w-7xl px-4 h-9 flex items-center justify-between gap-4">
           <div className="flex items-center gap-5">
-            <a className="hover:text-gold transition-colors" href={`tel:${school.phones[0].replace(/\s/g, "")}`}>
-              {school.phones[0]}
-            </a>
-            <a className="hidden sm:inline hover:text-gold transition-colors" href={`tel:${school.phones[1].replace(/\s/g, "")}`}>
-              {school.phones[1]}
-            </a>
+            {contact.phones.map((phone, i) => (
+              <a
+                key={phone}
+                className={i === 0 ? "hover:text-gold transition-colors" : "hidden sm:inline hover:text-gold transition-colors"}
+                href={`tel:${phone.replace(/\s/g, "")}`}
+              >
+                {phone}
+              </a>
+            ))}
           </div>
-          <a className="hover:text-gold transition-colors truncate" href={`mailto:${school.email}`}>
-            {school.email}
+          <a className="hover:text-gold transition-colors truncate" href={`mailto:${contact.email}`}>
+            {contact.email}
           </a>
         </div>
       </div>

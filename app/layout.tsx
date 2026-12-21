@@ -3,6 +3,7 @@ import { Roboto, Rosarivo } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
+import { getContent } from "@/lib/content/store";
 
 const roboto = Roboto({
   variable: "--font-roboto",
@@ -31,7 +32,8 @@ export const viewport = {
   themeColor: "#6e1d2e",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const { content } = await getContent();
   return (
     <html
       lang="en"
@@ -44,7 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
-        <Header />
+        <Header contact={{ phones: content.school.phones, email: content.school.email }} />
         <main id="main" className="flex-1">{children}</main>
         <Footer />
       </body>

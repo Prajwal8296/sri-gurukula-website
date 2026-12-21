@@ -2,20 +2,27 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { CtaBand, PageIntro } from "@/components/ui";
 import { GalleryGrid } from "@/components/gallery-grid";
-import { galleryCategories, galleryPhotos, type GalleryCategory } from "@/lib/gallery";
+import { listMedia } from "@/lib/content/media";
+import { galleryPhotos } from "@/lib/gallery";
 
 export const metadata = {
   title: "Gallery",
   description: "Photographs of campus life, performances and sports at Sri Gurukula International Residential School, Davangere.",
 };
 
-const isCategory = (value: string | undefined): value is GalleryCategory =>
-  Boolean(value) && (galleryCategories as string[]).includes(value as string);
-
 async function GalleryContent({ searchParams }: { searchParams: Promise<{ category?: string }> }) {
   const { category } = await searchParams;
-  const active = isCategory(category) ? category : null;
-  const photos = active ? galleryPhotos.filter((p) => p.category === active) : galleryPhotos;
+  const uploaded = (await listMedia())
+    .filter((m) => m.mime.startsWith("image/"))
+    .map((m) => ({
+      src: `/uploads/${m.file}`,
+      alt: m.alt || m.caption || m.originalName,
+      category: m.category,
+    }));
+  const all: { src: string; alt: string; category: string }[] = [...galleryPhotos, ...uploaded];
+  const categories = [...new Set(all.map((p) => p.category))].sort();
+  const active = category && categories.includes(category) ? category : null;
+  const photos = active ? all.filter((p) => p.category === active) : all;
 
   return (
     <>
@@ -27,18 +34,18 @@ async function GalleryContent({ searchParams }: { searchParams: Promise<{ catego
             active === null ? "bg-brand text-white" : "border border-brand/15 text-brand hover:bg-mist"
           }`}
         >
-          All <span className="ml-2 text-xs opacity-70" aria-hidden="true">{galleryPhotos.length}</span>
+          All <span className="ml-2 text-xs opacity-70" aria-hidden="true">{all.length}</span>
         </Link>
-        {galleryCategories.map((c) => (
+        {categories.map((c) => (
           <Link
             key={c}
-            href={`/gallery?category=${c}`}
+            href={`/gallery?category=${encodeURIComponent(c)}`}
             aria-current={active === c ? "page" : undefined}
             className={`inline-flex h-10 items-center rounded-full px-5 text-sm transition-colors ${
               active === c ? "bg-brand text-white" : "border border-brand/15 text-brand hover:bg-mist"
             }`}
           >
-            {c} <span className="ml-2 text-xs opacity-70" aria-hidden="true">{galleryPhotos.filter((p) => p.category === c).length}</span>
+            {c} <span className="ml-2 text-xs opacity-70" aria-hidden="true">{all.filter((p) => p.category === c).length}</span>
           </Link>
         ))}
       </nav>

@@ -1,0 +1,24 @@
+import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
+import { getContent, saveContent } from "@/lib/content/store";
+import { isSameOrigin } from "@/lib/http";
+
+export async function GET() {
+  const read = await getContent();
+  return NextResponse.json({ content: read.content, ok: read.ok, reason: read.reason });
+}
+
+export async function PUT(request: Request) {
+  if (!isSameOrigin(request)) return NextResponse.json({ error: "Cross-origin request refused" }, { status: 403 });
+
+  const patch = await request.json().catch(() => null);
+  if (!patch || typeof patch !== "object" || Array.isArray(patch)) {
+    return NextResponse.json({ error: "Expected a JSON object" }, { status: 400 });
+  }
+
+  const result = await saveContent(patch);
+  if (!result.ok) return NextResponse.json({ errors: result.errors }, { status: 422 });
+
+  revalidatePath("/", "layout");
+  return NextResponse.json({ ok: true, content: result.content });
+}

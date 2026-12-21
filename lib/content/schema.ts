@@ -35,6 +35,15 @@ export const contentSchema = z.object({
     campus: mediaRefSchema,
     admission: mediaRefSchema,
   }),
+  about: z.object({
+    storyTitle: z.string().min(1),
+    storyBody: z.array(z.string()),
+    vision: z.string().min(1),
+    mission: z.array(z.string()),
+    chairmanName: z.string().min(1),
+    chairmanRole: z.string(),
+    chairmanMessage: z.array(z.string()),
+  }),
   stats: z.array(z.object({ value: z.string().min(1), label: z.string().min(1) })),
   programs: z.array(
     z.object({

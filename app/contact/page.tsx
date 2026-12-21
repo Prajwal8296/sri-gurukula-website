@@ -1,6 +1,6 @@
 import { EnquiryForm } from "@/components/enquiry-form";
 import { PageIntro, SectionHeading } from "@/components/ui";
-import { school } from "@/lib/site";
+import { getContent } from "@/lib/content/store";
 
 export const metadata = {
   title: "Contact Us",
@@ -8,7 +8,9 @@ export const metadata = {
     "Contact Sri Gurukula International Residential School, Davangere: phone, email, social media and campus visit enquiries.",
 };
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const { content } = await getContent();
+  const { school } = content;
   return (
     <>
       <PageIntro

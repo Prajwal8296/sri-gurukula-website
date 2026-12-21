@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { school } from "@/lib/site";
+import { getContent } from "@/lib/content/store";
 
 const quickLinks = [
   { label: "Vision & Mission", href: "/about" },
@@ -11,7 +11,9 @@ const quickLinks = [
   { label: "Contact Us", href: "/contact" },
 ];
 
-export function Footer() {
+export async function Footer() {
+  const { content } = await getContent();
+  const { school } = content;
   return (
     <footer className="on-dark bg-forest text-white">
       <div className="mx-auto max-w-7xl px-4 py-14 grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
@@ -59,12 +61,16 @@ export function Footer() {
               </a>
             </li>
             <li className="flex gap-4 pt-1">
-              <a href={school.socials.facebook} target="_blank" rel="noreferrer" className="hover:text-gold transition-colors">
-                Facebook
-              </a>
-              <a href={school.socials.instagram} target="_blank" rel="noreferrer" className="hover:text-gold transition-colors">
-                Instagram
-              </a>
+              {school.socials.facebook ? (
+                <a href={school.socials.facebook} target="_blank" rel="noreferrer" className="hover:text-gold transition-colors">
+                  Facebook
+                </a>
+              ) : null}
+              {school.socials.instagram ? (
+                <a href={school.socials.instagram} target="_blank" rel="noreferrer" className="hover:text-gold transition-colors">
+                  Instagram
+                </a>
+              ) : null}
             </li>
           </ul>
         </div>
@@ -73,7 +79,7 @@ export function Footer() {
         <div className="mx-auto max-w-7xl px-4 h-14 flex flex-wrap items-center justify-between gap-2 text-xs text-white/70">
           <p>© Sri Gurukula International Residential School. All rights reserved.</p>
           <Link href="/contact" className="hover:text-white transition-colors">
-            Davangere, Karnataka
+            {school.city}, {school.state}
           </Link>
         </div>
       </div>

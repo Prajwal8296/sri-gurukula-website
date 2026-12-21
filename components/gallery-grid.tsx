@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import type { GalleryPhoto } from "@/lib/gallery";
+export type GalleryItem = { src: string; alt: string; category: string };
 
 // Bento rhythm: a repeating span pattern gives the wall varied tiles without
 // knowing each photo's orientation.
@@ -22,7 +22,7 @@ const pattern = [
   "",
 ];
 
-export function GalleryGrid({ photos }: { photos: GalleryPhoto[] }) {
+export function GalleryGrid({ photos }: { photos: GalleryItem[] }) {
   const [index, setIndex] = useState<number | null>(null);
   const lastIndex = useRef<number | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);

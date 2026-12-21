@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { CtaBand, PageIntro, SectionHeading } from "@/components/ui";
-import { hostelGroups } from "@/lib/site";
+import { getContent } from "@/lib/content/store";
 
 export const metadata = {
   title: "Residential Life",
@@ -16,7 +16,9 @@ const transport = [
   { title: "Wide coverage", text: "Transport available across multiple routes." },
 ];
 
-export default function ResidentialPage() {
+export default async function ResidentialPage() {
+  const { content } = await getContent();
+  const { hostelGroups } = content;
   return (
     <>
       <PageIntro

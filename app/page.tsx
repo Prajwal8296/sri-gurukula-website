@@ -3,9 +3,17 @@ import Link from "next/link";
 import { CtaBand, Eyebrow, SectionHeading } from "@/components/ui";
 import { VideoPlayer } from "@/components/video-player";
 import { ParallaxImage, Reveal } from "@/components/motion";
-import { eventPhotos, facilities, programs, school, stats, values } from "@/lib/site";
+import { getContent } from "@/lib/content/store";
+import { listMedia } from "@/lib/content/media";
 
-export default function Home() {
+export default async function Home() {
+  const { content } = await getContent();
+  const media = await listMedia();
+  const { school, hero, stats, programs, values, facilities, eventPhotos, films } = content;
+  const filmUrl = (slot: string) => {
+    const item = slot ? media.find((m) => m.id === slot) : undefined;
+    return item ? `/uploads/${item.file}` : "/video/campus-film.mp4";
+  };
   return (
     <>
       {/* Hero */}
@@ -14,13 +22,10 @@ export default function Home() {
           <div>
             <Eyebrow>Sri Gurukula International Residential School</Eyebrow>
             <h1 className="mt-5 font-display text-4xl sm:text-5xl lg:text-6xl leading-[1.05] text-brand-strong">
-              Rooted in values.
-              <br />
-              Ready for the world.
+              {hero.headline}
             </h1>
             <p className="mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-ink/70">
-              A co-educational day and residential school in {school.city} for children aged 5 to 18,
-              blending gurukula tradition with modern CBSE academics since {school.established}.
+              {hero.lede}
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
@@ -185,7 +190,7 @@ export default function Home() {
             title="See the school in motion."
             lede="Two minutes inside the classrooms, grounds and stages of Sri Gurukula. Press play; nothing loads until you do."
           />
-          <VideoPlayer src="/video/campus-film.mp4" poster="/video/campus-film.jpg" caption="Sri Gurukula campus film" />
+          <VideoPlayer src={filmUrl(films.campus)} poster="/video/campus-film.jpg" caption="Sri Gurukula campus film" />
         </Reveal>
       </section>
 

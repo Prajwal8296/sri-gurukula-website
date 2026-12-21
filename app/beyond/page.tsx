@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { CtaBand, PageIntro, SectionHeading } from "@/components/ui";
-import { eventPhotos, sports } from "@/lib/site";
+import { getContent } from "@/lib/content/store";
 
 export const metadata = {
   title: "Beyond Academics",
@@ -26,7 +26,9 @@ const skills = [
   "Leadership",
 ];
 
-export default function BeyondPage() {
+export default async function BeyondPage() {
+  const { content } = await getContent();
+  const { eventPhotos, sports } = content;
   return (
     <>
       <PageIntro
