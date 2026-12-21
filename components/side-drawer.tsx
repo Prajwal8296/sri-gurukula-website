@@ -99,31 +99,16 @@ export function SideDrawer({ open, onClose }: { open: boolean; onClose: () => vo
             </div>
 
             <nav aria-label="Mobile" className="flex-1 overflow-y-auto overscroll-contain px-4 py-5">
-              <ul className="space-y-5">
+              <ul className="space-y-1">
                 {nav.map((item) => (
                   <li key={item.label}>
-                    {item.children ? (
-                      <>
-                        <p className="px-3 text-[11px] font-medium uppercase tracking-[0.22em] text-ink/45">
-                          <Link href={item.href} onClick={onClose} className="hover:text-brand transition-colors">
-                            {item.label}
-                          </Link>
-                        </p>
-                        <ul className="mt-1.5">
-                          {item.children.map((child) => (
-                            <li key={child.label}>
-                              <Link href={child.href} onClick={onClose} className="block px-3 py-2 text-[15px] text-ink/80 hover:text-brand hover:bg-mist rounded-sm transition-colors">
-                                {child.label}
-                              </Link>
-                            </li>
-                          ))}
-                        </ul>
-                      </>
-                    ) : (
-                      <Link href={item.href} onClick={onClose} className="block px-3 py-2 text-sm font-medium uppercase tracking-wide text-ink hover:text-brand">
-                        {item.label}
-                      </Link>
-                    )}
+                    <Link
+                      href={item.href}
+                      onClick={onClose}
+                      className="block rounded-sm px-3 py-3 text-sm font-medium uppercase tracking-wide text-ink hover:bg-mist hover:text-brand transition-colors"
+                    >
+                      {item.label}
+                    </Link>
                   </li>
                 ))}
               </ul>
