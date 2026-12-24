@@ -44,14 +44,16 @@ export function PageIntro({
   eyebrow,
   title,
   lede,
+  compact = false,
 }: {
   eyebrow: string;
   title: string;
   lede?: string;
+  compact?: boolean;
 }) {
   return (
     <section className="bg-brand text-white">
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:py-24">
+      <div className={`mx-auto max-w-7xl px-4 ${compact ? "py-10 sm:py-14" : "py-16 sm:py-24"}`}>
         <Eyebrow tone="dark">{eyebrow}</Eyebrow>
         <h1 className="mt-5 font-display text-4xl sm:text-[3.4rem] leading-[1.08] max-w-3xl">{title}</h1>
         {lede ? <p className="mt-6 max-w-2xl text-white/75 leading-relaxed text-[1.05rem]">{lede}</p> : null}

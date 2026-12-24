@@ -78,7 +78,7 @@ export async function Footer() {
         </div>
       </div>
       <div className="border-t border-white/10">
-        <div className="mx-auto max-w-7xl px-4 min-h-14 py-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-xs text-white/60">
+        <div className="mx-auto max-w-7xl px-4 min-h-14 pt-3 pb-28 lg:pb-3 pr-28 lg:pr-56 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-xs text-white/60">
           <p>© Sri Gurukula International Residential School. All rights reserved.</p>
           <span className="flex items-center gap-2">
             <span aria-hidden="true" className="text-white/30">·</span>
