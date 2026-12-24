@@ -8,6 +8,7 @@ export const school = {
   state: "Karnataka",
   address: "Lokikere Main Road, Thurchaghatta Village, Davangere – 577 002, Karnataka",
   phones: ["+91 73386 04512", "+91 73386 04513"],
+  whatsapp: "+91 73386 04512",
   email: "gurukula.secretary@gmail.com",
   ratio: "1:15",
   socials: {

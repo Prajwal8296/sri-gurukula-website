@@ -18,7 +18,10 @@ const emptyForm = {
 
 export function EnquiryForm() {
   const [form, setForm] = useState(emptyForm);
-  const [sent, setSent] = useState(false);
+  const [phase, setPhase] = useState<"idle" | "sending" | "sent" | "fallback">("idle");
+  const [reference, setReference] = useState<string | null>(null);
+  const [serverErrors, setServerErrors] = useState<string[]>([]);
+  const [honeypot, setHoneypot] = useState("");
   const [copied, setCopied] = useState(false);
 
   const set = (key: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
@@ -56,11 +59,27 @@ export function EnquiryForm() {
   return (
     <form
       className="grid gap-4 sm:grid-cols-2"
-      onSubmit={(e) => {
+      onSubmit={async (e) => {
         e.preventDefault();
-        setSent(true);
-        // Try to hand off to the visitor's mail app; the panel below covers the case where none exists.
-        window.location.href = mailto;
+        setPhase("sending");
+        setServerErrors([]);
+        try {
+          const res = await fetch("/api/enquiry", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ ...form, website: honeypot }),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (res.ok) {
+            setReference(data.reference ?? null);
+            setPhase("sent");
+            return;
+          }
+          setServerErrors(data.errors ?? [data.error ?? "Could not send. Please call the office."]);
+        } catch {
+          setServerErrors(["Network error. Please try again or call the office."]);
+        }
+        setPhase("fallback");
       }}
     >
       <div>
@@ -119,11 +138,52 @@ export function EnquiryForm() {
         <textarea id="f-msg" rows={4} value={form.message} onChange={set("message")} className={inputClass} />
       </div>
 
-      {sent ? (
-        <div role="status" aria-live="polite" className="sm:col-span-2 rounded-sm border border-brand/15 bg-white p-5">
-          <p className="font-medium text-brand-strong">Your enquiry is ready to send.</p>
+      <div className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
+        <label htmlFor="f-website">Leave this empty</label>
+        <input
+          id="f-website"
+          name="website"
+          tabIndex={-1}
+          autoComplete="off"
+          value={honeypot}
+          onChange={(e) => setHoneypot(e.target.value)}
+        />
+      </div>
+
+      {phase === "sent" ? (
+        <div role="status" aria-live="polite" className="sm:col-span-2 rounded-sm border border-forest/25 bg-forest/5 p-5">
+          <p className="font-medium text-brand-strong">Thank you — your enquiry has been received.</p>
           <p className="mt-1 text-sm text-ink/65 leading-relaxed">
-            We tried to open your email app with the details filled in. If nothing happened, use one of these:
+            {reference ? <>Reference <span className="font-semibold text-brand-strong">{reference}</span>. </> : null}
+            The school office will call you back during school hours. If it is urgent, please call{" "}
+            <a className="font-medium text-brand hover:text-accent-strong" href={`tel:${school.phones[0].replace(/\s/g, "")}`}>
+              {school.phones[0]}
+            </a>
+            .
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              setForm(emptyForm);
+              setPhase("idle");
+            }}
+            className="btn btn-outline mt-4"
+          >
+            Send another enquiry
+          </button>
+        </div>
+      ) : phase === "fallback" ? (
+        <div role="status" aria-live="polite" className="sm:col-span-2 rounded-sm border border-brand/15 bg-white p-5">
+          <p className="font-medium text-brand-strong">Sending did not go through.</p>
+          {serverErrors.length ? (
+            <ul role="alert" className="mt-2 list-inside list-disc text-sm text-accent-strong">
+              {serverErrors.map((err) => (
+                <li key={err}>{err}</li>
+              ))}
+            </ul>
+          ) : null}
+          <p className="mt-1 text-sm text-ink/65 leading-relaxed">
+            You can still reach the office right away with one of these:
           </p>
           <div className="mt-4 flex flex-wrap gap-3">
             <a
@@ -153,14 +213,11 @@ export function EnquiryForm() {
         </div>
       ) : (
         <div className="sm:col-span-2 flex flex-wrap items-center gap-4 pt-1">
-          <button
-            type="submit"
-            className="btn btn-primary px-8"
-          >
-            Send enquiry
+          <button type="submit" disabled={phase === "sending"} className="btn btn-primary px-8 disabled:opacity-60">
+            {phase === "sending" ? "Sending…" : "Send enquiry"}
           </button>
           <p className="text-xs text-ink/50 max-w-sm">
-            Sends to {school.email}. Prefer to talk? Call {school.phones[0]}.
+            The office replies during school hours. Prefer to talk? Call {school.phones[0]}.
           </p>
         </div>
       )}

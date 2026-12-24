@@ -3,6 +3,7 @@ import { Roboto, Rosarivo } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
+import { MobileCallBar, WhatsAppButton } from "@/components/contact-actions";
 import { getCachedContent as getContent } from "@/lib/content/store";
 
 const roboto = Roboto({
@@ -51,6 +52,9 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <Header contact={{ phones: content.school.phones, email: content.school.email }} />
         <main id="main" className="flex-1">{children}</main>
         <Footer />
+        <div className="h-14 bg-forest lg:hidden" aria-hidden="true" />
+        <WhatsAppButton number={content.school.whatsapp ?? ""} />
+        <MobileCallBar phone={content.school.phones[0] ?? ""} />
       </body>
     </html>
   );

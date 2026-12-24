@@ -9,6 +9,7 @@ const quickLinks = [
   { label: "Admissions", href: "/admissions" },
   { label: "Gallery", href: "/gallery" },
   { label: "News & Events", href: "/news" },
+  { label: "Downloads", href: "/downloads" },
   { label: "Contact Us", href: "/contact" },
 ];
 

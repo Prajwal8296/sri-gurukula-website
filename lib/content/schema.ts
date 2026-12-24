@@ -15,6 +15,7 @@ export const schoolSchema = z.object({
   state: z.string().min(1),
   address: z.string().min(1),
   phones: z.array(phoneSchema).min(1),
+  whatsapp: z.string().default(""),
   email: z.string().email(),
   ratio: z.string(),
   socials: z.object({

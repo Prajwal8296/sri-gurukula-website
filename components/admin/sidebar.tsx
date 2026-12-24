@@ -7,12 +7,13 @@ import { usePathname, useRouter } from "next/navigation";
 const items = [
   { label: "Overview", href: "/admin" },
   { label: "Media", href: "/admin/media" },
+  { label: "Enquiries", href: "/admin/enquiries", badge: true },
   { label: "Posts", href: "/admin/posts" },
   { label: "Content", href: "/admin/content" },
   { label: "Settings", href: "/admin/settings" },
 ];
 
-export function AdminSidebar() {
+export function AdminSidebar({ newEnquiries = 0 }: { newEnquiries?: number }) {
   const pathname = usePathname();
   const router = useRouter();
   const [busy, setBusy] = useState(false);
@@ -40,7 +41,14 @@ export function AdminSidebar() {
                 : "text-ink/70 hover:bg-mist hover:text-brand"
             }`}
           >
-            {item.label}
+            <span className="flex items-center gap-2">
+              {item.label}
+              {"badge" in item && item.badge && newEnquiries > 0 ? (
+                <span aria-label={`${newEnquiries} new`} className="rounded-full bg-accent-strong px-2 py-0.5 text-[11px] font-semibold text-white tabular-nums">
+                  {newEnquiries}
+                </span>
+              ) : null}
+            </span>
           </Link>
         ))}
       </nav>

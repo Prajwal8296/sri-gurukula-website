@@ -87,6 +87,7 @@ export function ContentEditor({ initial }: { initial: Content }) {
           </div>
           <Field label="Email" type="email" value={content.school.email} onChange={(v) => set("school", { ...content.school, email: v })} />
           <StringListEditor label="Phone numbers" items={content.school.phones} onChange={(phones) => set("school", { ...content.school, phones })} />
+          <Field label="WhatsApp number" value={content.school.whatsapp ?? ""} onChange={(whatsapp) => set("school", { ...content.school, whatsapp })} hint="Used by the floating WhatsApp button. Leave blank to hide it." />
         </>
       ))}
 
