@@ -30,13 +30,13 @@ export default async function Home() {
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 href="/admissions"
-                className="inline-flex items-center h-12 px-6 rounded-full bg-accent-strong text-white text-sm font-medium hover:bg-accent-deep transition-colors"
+                className="btn btn-primary"
               >
                 Admission Enquiry
               </Link>
               <Link
                 href="/about"
-                className="inline-flex items-center h-12 px-6 rounded-full border border-brand/20 text-brand text-sm font-medium hover:bg-mist transition-colors"
+                className="btn btn-outline"
               >
                 Discover Sri Gurukula
               </Link>

@@ -76,11 +76,22 @@ export async function Footer() {
         </div>
       </div>
       <div className="border-t border-white/10">
-        <div className="mx-auto max-w-7xl px-4 h-14 flex flex-wrap items-center justify-between gap-2 text-xs text-white/70">
+        <div className="mx-auto max-w-7xl px-4 min-h-14 py-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-xs text-white/60">
           <p>© Sri Gurukula International Residential School. All rights reserved.</p>
-          <Link href="/contact" className="hover:text-white transition-colors">
-            {school.city}, {school.state}
-          </Link>
+          <span className="flex items-center gap-2">
+            <span aria-hidden="true" className="text-white/30">·</span>
+            <Link href="/contact" className="hover:text-white transition-colors">
+              {school.city}, {school.state}
+            </Link>
+            <span aria-hidden="true" className="text-white/30">·</span>
+            <Link
+              href="/admin/login"
+              aria-label="Office login"
+              className="text-white/60 hover:text-gold transition-colors"
+            >
+              Office
+            </Link>
+          </span>
         </div>
       </div>
     </footer>

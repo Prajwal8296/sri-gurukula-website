@@ -30,7 +30,7 @@ export function SectionHeading({
           <Eyebrow tone={light ? "dark" : "light"}>{eyebrow}</Eyebrow>
         </div>
       ) : null}
-      <h2 className={`mt-4 font-display text-3xl sm:text-4xl leading-[1.15] ${light ? "text-white" : "text-brand-strong"}`}>
+      <h2 className={`mt-5 font-display text-3xl sm:text-[2.6rem] leading-[1.12] ${light ? "text-white" : "text-brand-strong"}`}>
         {title}
       </h2>
       {lede ? (
@@ -51,10 +51,10 @@ export function PageIntro({
 }) {
   return (
     <section className="bg-brand text-white">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:py-20">
+      <div className="mx-auto max-w-7xl px-4 py-16 sm:py-24">
         <Eyebrow tone="dark">{eyebrow}</Eyebrow>
-        <h1 className="mt-4 font-display text-4xl sm:text-5xl leading-[1.1] max-w-3xl">{title}</h1>
-        {lede ? <p className="mt-5 max-w-2xl text-white/75 leading-relaxed">{lede}</p> : null}
+        <h1 className="mt-5 font-display text-4xl sm:text-[3.4rem] leading-[1.08] max-w-3xl">{title}</h1>
+        {lede ? <p className="mt-6 max-w-2xl text-white/75 leading-relaxed text-[1.05rem]">{lede}</p> : null}
       </div>
     </section>
   );
@@ -76,13 +76,13 @@ export function CtaBand() {
         <div className="flex flex-wrap gap-3 shrink-0">
           <Link
             href="/admissions"
-            className="inline-flex items-center h-12 px-6 rounded-full bg-accent-strong text-white text-sm font-medium hover:bg-accent-deep transition-colors"
+            className="btn btn-primary"
           >
             Admission Enquiry
           </Link>
           <Link
             href="/contact"
-            className="inline-flex items-center h-12 px-6 rounded-full border border-white/30 text-white text-sm font-medium hover:bg-white/10 transition-colors"
+            className="btn btn-outline-light"
           >
             Book a Campus Visit
           </Link>

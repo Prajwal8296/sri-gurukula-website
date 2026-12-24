@@ -46,3 +46,7 @@ next-env.d.ts
 
 # compiled tests
 /test-build
+
+# admin runtime data (created on the school machine)
+/data/
+/public/uploads/

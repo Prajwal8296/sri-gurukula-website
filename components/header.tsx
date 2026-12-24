@@ -151,7 +151,7 @@ export function Header({ contact }: { contact: { phones: string[]; email: string
         <div className="flex items-center gap-3">
           <Link
             href="/admissions"
-            className="hidden sm:inline-flex lg:hidden xl:inline-flex items-center justify-center h-11 px-5 rounded-full bg-accent-strong text-white text-sm font-medium hover:bg-accent-deep transition-colors"
+            className="btn btn-primary hidden sm:inline-flex lg:hidden xl:inline-flex"
           >
             Admission Enquiry
           </Link>

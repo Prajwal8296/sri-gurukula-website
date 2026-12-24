@@ -128,7 +128,7 @@ export function EnquiryForm() {
           <div className="mt-4 flex flex-wrap gap-3">
             <a
               href={mailto}
-              className="inline-flex h-11 items-center rounded-full bg-accent-strong px-5 text-sm font-medium text-white hover:bg-accent-deep transition-colors"
+              className="btn btn-primary"
             >
               Open email app
             </a>
@@ -155,7 +155,7 @@ export function EnquiryForm() {
         <div className="sm:col-span-2 flex flex-wrap items-center gap-4 pt-1">
           <button
             type="submit"
-            className="inline-flex h-12 items-center justify-center rounded-full bg-accent-strong px-7 text-sm font-medium text-white hover:bg-accent-deep transition-colors"
+            className="btn btn-primary px-8"
           >
             Send enquiry
           </button>

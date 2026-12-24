@@ -1,8 +1,24 @@
 import type { Metadata } from "next";
+import { Roboto, Rosarivo } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { getCachedContent as getContent } from "@/lib/content/store";
+
+const roboto = Roboto({
+  variable: "--font-roboto",
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
+  display: "swap",
+});
+
+const rosarivo = Rosarivo({
+  variable: "--font-rosarivo",
+  subsets: ["latin"],
+  weight: ["400"],
+  style: ["normal", "italic"],
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: {
@@ -23,7 +39,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className="h-full antialiased"
+      className={`${roboto.variable} ${rosarivo.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <a
