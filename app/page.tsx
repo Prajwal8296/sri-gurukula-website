@@ -1,15 +1,18 @@
 import Image from "next/image";
 import Link from "next/link";
-import { CtaBand, Eyebrow, SectionHeading } from "@/components/ui";
+import { CtaBand, SectionHeading } from "@/components/ui";
 import { VideoPlayer } from "@/components/video-player";
 import { ParallaxImage, Reveal } from "@/components/motion";
 import { getCachedContent as getContent } from "@/lib/content/store";
 import { listCachedMedia as listMedia } from "@/lib/content/media";
+import { listCachedPosts } from "@/lib/content/posts-cache";
+import { PostCard } from "@/components/post-card";
 
 export default async function Home() {
   const { content } = await getContent();
   const media = await listMedia();
   const { school, hero, stats, programs, values, facilities, eventPhotos, films } = content;
+  const latestPosts = (await listCachedPosts()).slice(0, 3);
   const filmUrl = (slot: string) => {
     const item = slot ? media.find((m) => m.id === slot) : undefined;
     return item ? `/uploads/${item.file}` : "/video/campus-film.mp4";
@@ -20,7 +23,13 @@ export default async function Home() {
       <section className="relative overflow-hidden bg-white">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:py-16 lg:py-20 grid lg:grid-cols-[1.02fr_1fr] gap-10 lg:gap-14 items-center">
           <div>
-            <Eyebrow>Sri Gurukula International Residential School</Eyebrow>
+            <div>
+              <p className="font-display text-[1.65rem] sm:text-3xl leading-[1.15] text-brand-strong">{school.name}</p>
+              <p className="mt-2 flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.22em] text-accent-strong">
+                <span className="inline-block h-px w-8 bg-gold" aria-hidden="true" />
+                Thurchaghatta Village · Davangere – 577 002
+              </p>
+            </div>
             <h1 className="mt-5 font-display text-4xl sm:text-5xl lg:text-6xl leading-[1.05] text-brand-strong">
               {hero.headline}
             </h1>
@@ -54,8 +63,8 @@ export default async function Home() {
           <div className="relative">
             <div className="absolute -inset-3 sm:-inset-4 rounded-sm border border-gold/60 translate-x-3 translate-y-3" aria-hidden="true" />
             <ParallaxImage src="/images/hero-campus.png" alt="Sri Gurukula International Residential School campus building with students assembled in the grounds" className="rounded-sm aspect-[4/3] sm:aspect-[3/2]" />
-            <p className="absolute bottom-0 left-0 right-0 sm:-bottom-4 sm:left-auto sm:right-6 bg-brand text-white text-xs sm:text-sm px-4 py-2.5 rounded-sm">
-              CBSE Affiliation No. 831045 · {school.city}, {school.state}
+            <p className="absolute bottom-0 left-0 right-0 sm:-bottom-4 sm:left-auto sm:right-6 sm:max-w-sm bg-brand text-white text-xs sm:text-sm px-4 py-2.5 rounded-sm leading-relaxed">
+              CBSE Affiliation No. 831045 · {school.address}
             </p>
           </div>
         </div>
@@ -70,8 +79,8 @@ export default async function Home() {
           />
           <div className="prose-gurukula space-y-4 text-ink/70 leading-relaxed">
             <p>
-              Sri Gurukula International Residential School was established in {school.established} in {school.city},
-              Karnataka. It is a co-educational residential and day school for students aged 5 to 18, with a
+              Sri Gurukula International Residential School was established in {school.established} at{" "}
+              {school.address}. It is a co-educational residential and day school for students aged 5 to 18, with a
               balanced approach to academics and overall development.
             </p>
             <p>
@@ -193,6 +202,25 @@ export default async function Home() {
           <VideoPlayer src={filmUrl(films.campus)} poster="/video/campus-film.jpg" caption="Sri Gurukula campus film" />
         </Reveal>
       </section>
+
+      {/* Latest news & events */}
+      {latestPosts.length ? (
+        <section className="bg-white">
+          <Reveal className="mx-auto max-w-7xl px-4 py-16 sm:py-20">
+            <div className="flex flex-wrap items-end justify-between gap-6">
+              <SectionHeading eyebrow="News & events" title="Latest from the school." />
+              <Link href="/news" className="text-sm font-medium text-brand hover:text-accent-strong transition-colors pb-1">
+                All news &amp; events →
+              </Link>
+            </div>
+            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {latestPosts.map((post) => (
+                <PostCard key={post.id} post={post} media={media} />
+              ))}
+            </div>
+          </Reveal>
+        </section>
+      ) : null}
 
       <CtaBand />
     </>

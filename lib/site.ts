@@ -64,6 +64,7 @@ export const nav: NavItem[] = [
   },
   { label: "Admissions", href: "/admissions" },
   { label: "Gallery", href: "/gallery" },
+  { label: "News", href: "/news" },
   { label: "Contact", href: "/contact" },
 ];
 

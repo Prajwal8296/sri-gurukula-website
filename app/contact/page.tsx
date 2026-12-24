@@ -31,7 +31,7 @@ export default async function ContactPage() {
       <section className="bg-mist">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:py-20 grid gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-16 items-start">
           <div className="space-y-5">
-            <SectionHeading eyebrow="Reach us" title="Sri Gurukula, Davangere" />
+            <SectionHeading eyebrow="Reach us" title="Thurchaghatta Village, Davangere" />
 
             <div className={card}>
               <p className={label}>Visit</p>

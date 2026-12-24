@@ -8,6 +8,7 @@ const quickLinks = [
   { label: "Hostel Facilities", href: "/residential" },
   { label: "Admissions", href: "/admissions" },
   { label: "Gallery", href: "/gallery" },
+  { label: "News & Events", href: "/news" },
   { label: "Contact Us", href: "/contact" },
 ];
 
@@ -26,7 +27,7 @@ export async function Footer() {
             className="h-10 w-auto rounded-sm bg-white p-1.5"
           />
           <p className="mt-5 text-sm leading-relaxed text-white/70 max-w-sm">
-            {school.tagline} A co-educational day and residential school in {school.city}, {school.state}, serving children aged 5 to 18 since {school.established}.
+            {school.tagline} A co-educational day and residential school at {school.address}, serving children aged 5 to 18 since {school.established}.
           </p>
           <p className="mt-3 text-xs uppercase tracking-widest text-gold">{school.affiliation}</p>
         </div>
@@ -81,7 +82,7 @@ export async function Footer() {
           <span className="flex items-center gap-2">
             <span aria-hidden="true" className="text-white/30">·</span>
             <Link href="/contact" className="hover:text-white transition-colors">
-              {school.city}, {school.state}
+              {school.address}
             </Link>
             <span aria-hidden="true" className="text-white/30">·</span>
             <Link

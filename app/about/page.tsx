@@ -28,7 +28,7 @@ export default async function AboutPage() {
       <PageIntro
         eyebrow="About us"
         title="A school that takes the gurukula idea seriously, and the modern world too."
-        lede={`Established in ${school.established}, Sri Gurukula International Residential School is a co-educational residential and day school in ${school.city}, Karnataka, for students aged 5 to 18.`}
+        lede={`Established in ${school.established}, Sri Gurukula International Residential School is a co-educational residential and day school at ${school.address}, for students aged 5 to 18.`}
       />
 
       {/* Story */}

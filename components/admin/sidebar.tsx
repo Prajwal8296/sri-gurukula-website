@@ -7,6 +7,7 @@ import { usePathname, useRouter } from "next/navigation";
 const items = [
   { label: "Overview", href: "/admin" },
   { label: "Media", href: "/admin/media" },
+  { label: "Posts", href: "/admin/posts" },
   { label: "Content", href: "/admin/content" },
   { label: "Settings", href: "/admin/settings" },
 ];
