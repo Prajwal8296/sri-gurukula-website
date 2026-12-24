@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 
 export default function AdminLoginPage() {
+  const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -13,6 +14,7 @@ export default function AdminLoginPage() {
     setBusy(true);
     setError(null);
     const body = new FormData();
+    body.set("username", username);
     body.set("password", password);
     const res = await fetch("/api/admin/login", { method: "POST", body });
     setBusy(false);
@@ -32,6 +34,20 @@ export default function AdminLoginPage() {
         <h1 className="mt-7 font-display text-2xl text-brand-strong">Admin sign in</h1>
         <p className="mt-1 text-sm text-ink/60">Manage the website’s media and details.</p>
         <form onSubmit={onSubmit} className="mt-6 space-y-4">
+          <div>
+            <label htmlFor="username" className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-ink/60">
+              Username
+            </label>
+            <input
+              id="username"
+              type="text"
+              autoComplete="username"
+              placeholder="admin"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              className="w-full rounded-sm border border-brand/15 bg-white px-4 py-3 text-sm text-ink placeholder:text-ink/35 focus:border-brand/40 focus:outline-none focus:ring-2 focus:ring-brand/40"
+            />
+          </div>
           <div>
             <label htmlFor="password" className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-ink/60">
               Password

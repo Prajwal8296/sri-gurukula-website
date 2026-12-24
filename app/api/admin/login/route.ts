@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { checkPassword, SESSION_COOKIE, signSession } from "@/lib/auth";
+import { checkCredentials, SESSION_COOKIE, signSession } from "@/lib/auth";
 
 const LIMIT = 5;
 const WINDOW_MS = 15 * 60 * 1000;
@@ -15,19 +15,21 @@ export async function POST(request: Request) {
 
   const form = await request.formData().catch(() => null);
   const password = String(form?.get("password") ?? "");
-  if (!checkPassword(password)) {
+  const username = String(form?.get("username") ?? "");
+  const identity = checkCredentials(username, password);
+  if (!identity) {
     attempts.set(
       ip,
       bucket && bucket.resetAt > now
         ? { count: bucket.count + 1, resetAt: bucket.resetAt }
         : { count: 1, resetAt: now + WINDOW_MS }
     );
-    return NextResponse.json({ error: "Wrong password." }, { status: 401 });
+    return NextResponse.json({ error: "Wrong username or password." }, { status: 401 });
   }
 
   attempts.delete(ip);
   const response = NextResponse.json({ ok: true });
-  response.cookies.set(SESSION_COOKIE, signSession(), {
+  response.cookies.set(SESSION_COOKIE, signSession(identity), {
     httpOnly: true,
     sameSite: "lax",
     path: "/",

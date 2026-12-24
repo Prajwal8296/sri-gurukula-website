@@ -29,9 +29,10 @@ const byNewest = (a: Post, b: Post) =>
   b.publishedAt.localeCompare(a.publishedAt) || b.createdAt.localeCompare(a.createdAt);
 
 export async function listPosts(opts: { includeDrafts?: boolean } = {}): Promise<Post[]> {
+  const today = new Date().toISOString().slice(0, 10);
   const all = await readAll();
   return all
-    .filter((p) => opts.includeDrafts || p.status === "published")
+    .filter((p) => opts.includeDrafts || (p.status === "published" && p.publishedAt <= today))
     .sort(byNewest);
 }
 
@@ -42,7 +43,7 @@ export async function getPostBySlug(
   const all = await readAll();
   const post = all.find((p) => p.slug === slug);
   if (!post) return null;
-  if (post.status !== "published" && !opts.includeDrafts) return null;
+  if (!opts.includeDrafts && (post.status !== "published" || post.publishedAt > new Date().toISOString().slice(0, 10))) return null;
   return post;
 }
 

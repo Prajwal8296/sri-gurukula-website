@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { addEnquiry, enquiryInputSchema } from "@/lib/content/enquiries";
+import { notifyNewEnquiry } from "@/lib/content/notify";
 
 const LIMIT = 10;
 const WINDOW_MS = 3600 * 1000;
@@ -32,6 +33,7 @@ export async function POST(request: Request) {
   }
 
   const enquiry = await addEnquiry(parsed.data);
+  await notifyNewEnquiry(enquiry);
   hits.set(
     ip,
     bucket && bucket.resetAt > now

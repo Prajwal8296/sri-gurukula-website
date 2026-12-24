@@ -1,9 +1,12 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Roboto, Rosarivo } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { MobileCallBar, WhatsAppButton } from "@/components/contact-actions";
+import { LangProvider } from "@/components/lang-provider";
+import { AnalyticsBeacon } from "@/components/analytics-beacon";
 import { getCachedContent as getContent } from "@/lib/content/store";
 
 const roboto = Roboto({
@@ -29,6 +32,22 @@ export const metadata: Metadata = {
   description:
     "A co-educational day and residential school in Davangere, Karnataka for ages 5 to 18. CBSE affiliated (No. 831045), established 2008, with a 1:15 teacher-student ratio, IIT/NEET foundation, 10+ sports and a values-led gurukula life.",
   metadataBase: new URL("https://srigurukulainternationalresidentialschool.com"),
+  openGraph: {
+    type: "website",
+    siteName: "Sri Gurukula International Residential School",
+    title: "Sri Gurukula International Residential School | Davangere",
+    description:
+      "A co-educational day and residential school in Davangere, Karnataka for ages 5 to 18. CBSE affiliated (No. 831045), established 2008.",
+    images: [{ url: "/images/hero-campus.png", width: 1366, height: 693, alt: "Sri Gurukula International Residential School campus" }],
+    locale: "en_IN",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Sri Gurukula International Residential School | Davangere",
+    description:
+      "A co-educational day and residential school in Davangere, Karnataka for ages 5 to 18. CBSE affiliated (No. 831045), established 2008.",
+    images: ["/images/hero-campus.png"],
+  },
 };
 
 export const viewport = {
@@ -49,12 +68,15 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
-        <Header contact={{ phones: content.school.phones, email: content.school.email }} />
-        <main id="main" className="flex-1">{children}</main>
-        <Footer />
+        <LangProvider>
+          <Header contact={{ phones: content.school.phones, email: content.school.email }} />
+          <main id="main" className="flex-1">{children}</main>
+          <Footer school={content.school} />
+        </LangProvider>
         <div className="h-14 bg-forest lg:hidden" aria-hidden="true" />
         <WhatsAppButton number={content.school.whatsapp ?? ""} />
         <MobileCallBar phone={content.school.phones[0] ?? ""} />
+        <Suspense fallback={null}><AnalyticsBeacon /></Suspense>
       </body>
     </html>
   );

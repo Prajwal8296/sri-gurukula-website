@@ -72,7 +72,7 @@ export function CtaBand() {
             Come and see the campus for yourself.
           </h2>
           <p className="mt-3 text-white/70 max-w-xl">
-            Book a campus visit or send an admission enquiry. Our team will walk you through programmes, hostel life and fees.
+            Book a campus visit or send an admission enquiry. Our team will walk you through programmes and hostel life.
           </p>
         </div>
         <div className="flex flex-wrap gap-3 shrink-0">

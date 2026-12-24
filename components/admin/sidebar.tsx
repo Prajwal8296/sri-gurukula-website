@@ -10,6 +10,7 @@ const items = [
   { label: "Enquiries", href: "/admin/enquiries", badge: true },
   { label: "Posts", href: "/admin/posts" },
   { label: "Content", href: "/admin/content" },
+  { label: "Analytics", href: "/admin/analytics" },
   { label: "Settings", href: "/admin/settings" },
 ];
 

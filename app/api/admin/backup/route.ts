@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { promises as fs } from "node:fs";
+import { hasRole } from "@/lib/auth";
 import path from "node:path";
 
 const FILES: Record<string, string> = {
@@ -8,6 +9,7 @@ const FILES: Record<string, string> = {
 };
 
 export async function GET(request: Request) {
+  if (!hasRole(request, "admin")) return NextResponse.json({ error: "Backup needs an admin account." }, { status: 403 });
   const key = new URL(request.url).searchParams.get("file") ?? "";
   const name = FILES[key];
   if (!name) return NextResponse.json({ error: "Unknown file" }, { status: 400 });

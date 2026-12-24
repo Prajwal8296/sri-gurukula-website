@@ -1,6 +1,9 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
-import { getCachedContent as getContent } from "@/lib/content/store";
+import type { Content } from "@/lib/content/schema";
+import { useLang } from "@/components/lang-provider";
 
 const quickLinks = [
   { label: "Vision & Mission", href: "/about" },
@@ -10,12 +13,14 @@ const quickLinks = [
   { label: "Gallery", href: "/gallery" },
   { label: "News & Events", href: "/news" },
   { label: "Downloads", href: "/downloads" },
+  { label: "Results & Toppers", href: "/results" },
+  { label: "Alumni", href: "/alumni" },
+  { label: "Transport Routes", href: "/transport" },
   { label: "Contact Us", href: "/contact" },
 ];
 
-export async function Footer() {
-  const { content } = await getContent();
-  const { school } = content;
+export function Footer({ school }: { school: Content["school"] }) {
+  const { t } = useLang();
   return (
     <footer className="on-dark bg-forest text-white">
       <div className="mx-auto max-w-7xl px-4 py-14 grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
@@ -34,7 +39,7 @@ export async function Footer() {
         </div>
 
         <div>
-          <h2 className="font-display text-lg text-gold mb-4">Quick Links</h2>
+          <h2 className="font-display text-lg text-gold mb-4">{t("quickLinks")}</h2>
           <ul className="space-y-2.5 text-sm text-white/70">
             {quickLinks.map((l) => (
               <li key={l.href}>
@@ -47,7 +52,7 @@ export async function Footer() {
         </div>
 
         <div>
-          <h2 className="font-display text-lg text-gold mb-4">Reach Us</h2>
+          <h2 className="font-display text-lg text-gold mb-4">{t("reachUs")}</h2>
           <ul className="space-y-3 text-sm text-white/70">
             <li>{school.address}</li>
             {school.phones.map((p) => (
@@ -88,10 +93,10 @@ export async function Footer() {
             <span aria-hidden="true" className="text-white/30">·</span>
             <Link
               href="/admin/login"
-              aria-label="Office login"
+              aria-label={t("officeLogin")}
               className="text-white/60 hover:text-gold transition-colors"
             >
-              Office
+              {t("office")}
             </Link>
           </span>
         </div>

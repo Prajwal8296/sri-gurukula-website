@@ -67,6 +67,30 @@ export const contentSchema = z.object({
   sports: z.array(z.string().min(1)),
   eventPhotos: z.array(z.object({ src: z.string(), alt: z.string(), caption: z.string() })),
   hostelGroups: z.array(z.object({ title: z.string().min(1), points: z.array(z.string()) })),
+  results: z.array(
+    z.object({
+      student: z.string().min(1),
+      achievement: z.string().min(1),
+      detail: z.string(),
+      year: z.string(),
+      photoId: z.string(),
+    })
+  ),
+  alumni: z.array(
+    z.object({
+      name: z.string().min(1),
+      batch: z.string(),
+      note: z.string(),
+      photoId: z.string(),
+    })
+  ),
+  transportRoutes: z.array(
+    z.object({
+      route: z.string().min(1),
+      timing: z.string(),
+      stops: z.array(z.string()),
+    })
+  ),
 });
 
 export type Content = z.infer<typeof contentSchema>;

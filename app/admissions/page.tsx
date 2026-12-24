@@ -12,7 +12,7 @@ const steps = [
   { n: "01", title: "Send an enquiry", text: "Use the form below or call the office. Tell us the class and whether you want day school or hostel." },
   { n: "02", title: "Visit the campus", text: "Walk the classrooms, hostel, dining hall and grounds, and meet the team that would teach your child." },
   { n: "03", title: "Meet the school", text: "A short interaction for the student and a conversation with parents about the programme." },
-  { n: "04", title: "Complete admission", text: "The office walks you through the paperwork, fees and joining date. Hostel places are confirmed with the warden." },
+  { n: "04", title: "Complete admission", text: "The office walks you through the paperwork and joining date. Hostel places are confirmed with the warden." },
 ];
 
 export default async function AdmissionsPage() {

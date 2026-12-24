@@ -6,8 +6,17 @@ import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { school, nav } from "@/lib/site";
+import { useLang } from "@/components/lang-provider";
+
+const extraLinks = [
+  { label: "Results & Toppers", href: "/results" },
+  { label: "Alumni", href: "/alumni" },
+  { label: "Transport Routes", href: "/transport" },
+  { label: "Downloads", href: "/downloads" },
+];
 
 export function SideDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const { navLabel, t } = useLang();
   const panelRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const [mounted, setMounted] = useState(false);
@@ -107,7 +116,20 @@ export function SideDrawer({ open, onClose }: { open: boolean; onClose: () => vo
                       onClick={onClose}
                       className="block rounded-sm px-3 py-3 text-sm font-medium uppercase tracking-wide text-ink hover:bg-mist hover:text-brand transition-colors"
                     >
-                      {item.label}
+                      {navLabel(item.label, item.href)}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <ul className="mt-2 space-y-1 border-t border-brand/10 pt-3">
+                {extraLinks.map((item) => (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      onClick={onClose}
+                      className="block rounded-sm px-3 py-3 text-sm font-medium uppercase tracking-wide text-ink hover:bg-mist hover:text-brand transition-colors"
+                    >
+                      {navLabel(item.label, item.href)}
                     </Link>
                   </li>
                 ))}
@@ -120,7 +142,7 @@ export function SideDrawer({ open, onClose }: { open: boolean; onClose: () => vo
                 onClick={onClose}
                 className="flex items-center justify-center h-12 rounded-full bg-accent-strong text-white text-sm font-medium"
               >
-                Admission Enquiry
+                {t("admissionEnquiry")}
               </Link>
               <a href={`tel:${school.phones[0].replace(/\s/g, "")}`} className="block text-center text-xs text-ink/60">
                 {school.phones[0]}

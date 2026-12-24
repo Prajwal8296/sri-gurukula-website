@@ -44,6 +44,22 @@ export function ContentEditor({ initial }: { initial: Content }) {
   }
 
   const videoOptions = media.filter((m) => m.mime.startsWith("video/"));
+  const photoSelect = (value: string, onChange: (v: string) => void, label: string) => (
+    <label className="block text-[11px] font-medium uppercase tracking-wider text-ink/50">
+      {label}
+      <select
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        className="mt-1.5 w-full rounded-sm border border-brand/15 bg-white px-3 py-2.5 text-sm normal-case tracking-normal text-ink focus:border-brand/40 focus:outline-none focus:ring-2 focus:ring-brand/40"
+      >
+        <option value="">No photo</option>
+        {media.filter((m) => m.mime.startsWith("image/")).map((m) => (
+          <option key={m.id} value={m.id}>{m.caption || m.originalName}</option>
+        ))}
+      </select>
+    </label>
+  );
+
 
   const section = (id: SectionKey, title: string, children: ReactNode) => (
     <details key={id} className="group rounded-sm border border-brand/10 bg-white" open={id === "school"}>
@@ -202,6 +218,65 @@ export function ContentEditor({ initial }: { initial: Content }) {
             <div className="space-y-3">
               <Field label="Title" value={g.title} onChange={(title) => update({ title })} />
               <StringListEditor label="Points" items={g.points} onChange={(points) => update({ points })} />
+            </div>
+          )}
+        />
+      ))}
+
+      {section("results", "Results & toppers", (
+        <Repeatable
+          label="Results"
+          items={content.results}
+          onChange={(results) => set("results", results)}
+          makeItem={() => ({ student: "", achievement: "", detail: "", year: "", photoId: "" })}
+          renderItem={(r, update) => (
+            <div className="space-y-3">
+              <div className="grid gap-3 sm:grid-cols-2">
+                <Field label="Student name" value={r.student} onChange={(student) => update({ student })} />
+                <Field label="Achievement" value={r.achievement} onChange={(achievement) => update({ achievement })} />
+              </div>
+              <div className="grid gap-3 sm:grid-cols-2">
+                <Field label="Detail (exam / score)" value={r.detail} onChange={(detail) => update({ detail })} />
+                <Field label="Year" value={r.year} onChange={(year) => update({ year })} />
+              </div>
+              {photoSelect(r.photoId, (photoId) => update({ photoId }), "Photo")}
+            </div>
+          )}
+        />
+      ))}
+
+      {section("alumni", "Alumni", (
+        <Repeatable
+          label="Alumni"
+          items={content.alumni}
+          onChange={(alumni) => set("alumni", alumni)}
+          makeItem={() => ({ name: "", batch: "", note: "", photoId: "" })}
+          renderItem={(a, update) => (
+            <div className="space-y-3">
+              <div className="grid gap-3 sm:grid-cols-2">
+                <Field label="Name" value={a.name} onChange={(name) => update({ name })} />
+                <Field label="Batch / year" value={a.batch} onChange={(batch) => update({ batch })} />
+              </div>
+              <Field label="Note" textarea rows={2} value={a.note} onChange={(note) => update({ note })} />
+              {photoSelect(a.photoId, (photoId) => update({ photoId }), "Photo")}
+            </div>
+          )}
+        />
+      ))}
+
+      {section("transportRoutes", "Transport routes", (
+        <Repeatable
+          label="Transport routes"
+          items={content.transportRoutes}
+          onChange={(transportRoutes) => set("transportRoutes", transportRoutes)}
+          makeItem={() => ({ route: "", timing: "", stops: [""] })}
+          renderItem={(r, update) => (
+            <div className="space-y-3">
+              <div className="grid gap-3 sm:grid-cols-2">
+                <Field label="Route name" value={r.route} onChange={(route) => update({ route })} />
+                <Field label="Timing" value={r.timing} onChange={(timing) => update({ timing })} />
+              </div>
+              <StringListEditor label="Pickup stops" items={r.stops} onChange={(stops) => update({ stops })} />
             </div>
           )}
         />

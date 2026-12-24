@@ -6,8 +6,10 @@ import Link from "next/link";
 import { nav } from "@/lib/site";
 import { SideDrawer } from "@/components/side-drawer";
 import { ScrollProgress } from "@/components/motion";
+import { useLang } from "@/components/lang-provider";
 
 export function Header({ contact }: { contact: { phones: string[]; email: string } }) {
+  const { lang, toggle, navLabel, t } = useLang();
   const [open, setOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -31,9 +33,19 @@ export function Header({ contact }: { contact: { phones: string[]; email: string
               </a>
             ))}
           </div>
-          <a className="hover:text-gold transition-colors truncate" href={`mailto:${contact.email}`}>
-            {contact.email}
-          </a>
+          <span className="flex min-w-0 items-center gap-4">
+            <a className="hover:text-gold transition-colors truncate" href={`mailto:${contact.email}`}>
+              {contact.email}
+            </a>
+            <button
+              type="button"
+              onClick={toggle}
+              aria-label={lang === "en" ? "Switch to Kannada" : "Switch to English"}
+              className="shrink-0 rounded-full border border-white/30 px-2.5 py-1 text-[11px] font-medium hover:bg-white/10 transition-colors"
+            >
+              {lang === "en" ? "ಕನ್ನಡ" : "English"}
+            </button>
+          </span>
         </div>
       </div>
 
@@ -50,7 +62,7 @@ export function Header({ contact }: { contact: { phones: string[]; email: string
               href={item.href}
               className="whitespace-nowrap px-2 py-2 text-xs xl:px-3 xl:text-[13px] font-medium uppercase tracking-wide text-ink hover:text-brand transition-colors"
             >
-              {item.label}
+              {navLabel(item.label, item.href)}
             </Link>
           ))}
         </nav>
@@ -60,7 +72,7 @@ export function Header({ contact }: { contact: { phones: string[]; email: string
             href="/admissions"
             className="btn btn-primary hidden sm:inline-flex lg:hidden xl:inline-flex shrink-0 whitespace-nowrap"
           >
-            Admission Enquiry
+            {t("admissionEnquiry")}
           </Link>
           <button
             ref={menuButtonRef}

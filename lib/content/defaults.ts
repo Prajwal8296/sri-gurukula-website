@@ -47,4 +47,7 @@ export const defaultContent: Content = {
   sports,
   eventPhotos,
   hostelGroups,
+  results: [],
+  alumni: [],
+  transportRoutes: [],
 };
