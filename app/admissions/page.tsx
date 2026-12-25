@@ -8,6 +8,41 @@ export const metadata = {
     "Admission enquiry for Sri Gurukula International Residential School, Davangere: day school classes I to X, residential classes IV to X.",
 };
 
+const faqs = [
+  {
+    q: "Which classes is admission open for?",
+    a: "Day school admission is open for Classes I to X, and residential (hostel) admission for Classes IV to X.",
+  },
+  {
+    q: "Is the school affiliated to CBSE?",
+    a: "Yes. Sri Gurukula International Residential School is affiliated to CBSE, Affiliation No. 831045.",
+  },
+  {
+    q: "What is the teacher–student ratio?",
+    a: "Classes follow a 1:15 teacher–student ratio, with individual mentoring for every student.",
+  },
+  {
+    q: "Where is the school located?",
+    a: "Lokikere Main Road, Thurchaghatta Village, Davangere – 577 002, Karnataka.",
+  },
+  {
+    q: "Is hostel (boarding) facility available?",
+    a: "Yes, for Classes IV to X — separate accommodation for boys and girls, caring wardens, supervised study hours and 24/7 supervision.",
+  },
+  {
+    q: "Is school transport available?",
+    a: "Yes. Well-maintained buses with experienced drivers, a lady attendant on board and GPS tracking run across multiple routes.",
+  },
+  {
+    q: "How can I book a campus visit?",
+    a: "Call the office on +91 73386 04512 or +91 73386 04513 during school hours, or send an enquiry using the form above and the office will arrange a time.",
+  },
+  {
+    q: "How do I apply for admission?",
+    a: "Send an enquiry using the form on this page or call the office, then visit the campus. The office will walk you through the paperwork and joining formalities.",
+  },
+];
+
 const steps = [
   { n: "01", title: "Send an enquiry", text: "Use the form below or call the office. Tell us the class and whether you want day school or hostel." },
   { n: "02", title: "Visit the campus", text: "Walk the classrooms, hostel, dining hall and grounds, and meet the team that would teach your child." },
@@ -63,6 +98,40 @@ export default async function AdmissionsPage() {
           </div>
         </div>
       </section>
+
+      <section className="bg-mist">
+        <div className="mx-auto max-w-4xl px-4 py-14 sm:py-16">
+          <SectionHeading
+            eyebrow="Common questions"
+            title="Admissions FAQ"
+            lede="Answers to the questions parents ask us most. Anything else, please call the office."
+          />
+          <div className="mt-8 space-y-3">
+            {faqs.map((f) => (
+              <details key={f.q} className="group rounded-sm border border-brand/10 bg-white px-5 py-4">
+                <summary className="cursor-pointer list-none font-medium text-brand-strong marker:content-none [&::-webkit-details-marker]:hidden">
+                  {f.q}
+                </summary>
+                <p className="mt-2 text-sm leading-relaxed text-ink/65">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: faqs.map((f) => ({
+              "@type": "Question",
+              name: f.q,
+              acceptedAnswer: { "@type": "Answer", text: f.a },
+            })),
+          }),
+        }}
+      />
     </>
   );
 }

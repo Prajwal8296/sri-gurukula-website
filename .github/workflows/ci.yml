@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+
+      - name: Unit tests
+        run: |
+          set -e
+          for t in lib/content/store lib/content/media lib/content/posts lib/content/enquiries lib/content/upload lib/auth; do
+            npx tsc $t.test.ts --outDir test-build --rootDir lib --module commonjs --target es2022 --moduleResolution node --esModuleInterop --skipLibCheck
+            f=$(find test-build -name "$(basename $t).test.js" | head -1)
+            node --test "$f"
+            rm -rf test-build
+          done
+
+      - name: Production build
+        run: npm run build
+        env:
+          ADMIN_PASSWORD: ci-only-password
+          SESSION_SECRET: ci-only-secret
