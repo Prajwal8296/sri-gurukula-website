@@ -55,6 +55,24 @@ export const viewport = {
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const { content } = await getContent();
+  const schoolSchema = {
+    "@context": "https://schema.org",
+    "@type": "EducationalOrganization",
+    name: content.school.name,
+    url: "https://srigurukulainternationalresidentialschool.com",
+    email: content.school.email,
+    telephone: content.school.phones[0],
+    foundingDate: String(content.school.established),
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Lokikere Main Road, Thurchaghatta Village",
+      addressLocality: "Davangere",
+      postalCode: "577002",
+      addressCountry: "IN",
+    },
+    sameAs: [content.school.socials.facebook, content.school.socials.instagram].filter(Boolean),
+  };
+
   return (
     <html
       lang="en"

@@ -175,7 +175,7 @@ export function ContentEditor({ initial }: { initial: Content }) {
           label="Programmes"
           items={content.programs}
           onChange={(programs) => set("programs", programs)}
-          makeItem={() => ({ name: "New programme", grades: "", detail: "", icon: "/images/icon-course.png" })}
+          makeItem={() => ({ name: "New programme", grades: "", detail: "", icon: "/images/icon-course.png", href: "" })}
           renderItem={(p, update) => (
             <div className="space-y-3">
               <div className="grid gap-3 sm:grid-cols-2">
@@ -184,6 +184,7 @@ export function ContentEditor({ initial }: { initial: Content }) {
               </div>
               <Field label="Detail" textarea value={p.detail} onChange={(detail) => update({ detail })} />
               <Field label="Icon path" value={p.icon} onChange={(icon) => update({ icon })} hint="e.g. /images/icon-course.png" />
+              <Field label="Link" value={p.href ?? ""} onChange={(href) => update({ href })} hint="Where “Explore” goes, e.g. /academics#curriculum" />
             </div>
           )}
         />

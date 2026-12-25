@@ -19,7 +19,7 @@ jobs:
         run: |
           set -e
           for t in lib/content/store lib/content/media lib/content/posts lib/content/enquiries lib/content/upload lib/auth; do
-            npx tsc $t.test.ts --outDir test-build --rootDir lib --module commonjs --target es2022 --moduleResolution node --esModuleInterop --skipLibCheck
+            npx tsc $t.test.ts lib/sqlite.d.ts --outDir test-build --rootDir lib --module commonjs --target es2022 --moduleResolution node --esModuleInterop --skipLibCheck
             f=$(find test-build -name "$(basename $t).test.js" | head -1)
             node --test "$f"
             rm -rf test-build

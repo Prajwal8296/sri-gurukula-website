@@ -52,6 +52,7 @@ export const contentSchema = z.object({
       grades: z.string(),
       detail: z.string(),
       icon: z.string(),
+      href: z.string().default(""),
     })
   ),
   values: z.array(

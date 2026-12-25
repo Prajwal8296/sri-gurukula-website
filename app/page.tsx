@@ -88,7 +88,7 @@ export default async function Home() {
               play across ten or more sports, perform on real stages, and live in a hostel that runs on routine
               and care. Leadership, confidence and curiosity are treated as part of the syllabus.
             </p>
-            <Link href="/about" className="inline-flex items-center gap-2 text-sm font-medium text-brand hover:text-accent-strong transition-colors pt-2">
+            <Link href="/about#vision" className="inline-flex items-center gap-2 text-sm font-medium text-brand hover:text-accent-strong transition-colors pt-2">
               Read our vision &amp; mission
               <span aria-hidden="true">→</span>
             </Link>
@@ -113,7 +113,7 @@ export default async function Home() {
                 <h3 className="mt-5 font-display text-2xl text-brand-strong">{p.name}</h3>
                 <p className="mt-1 text-xs uppercase tracking-wider text-accent-strong">{p.grades}</p>
                 <p className="mt-3 text-sm leading-relaxed text-ink/65 flex-1">{p.detail}</p>
-                <Link href="/academics" className="mt-5 text-sm font-medium text-brand group-hover:text-accent-strong transition-colors">
+                <Link href={p.href || "/academics"} className="mt-5 text-sm font-medium text-brand group-hover:text-accent-strong transition-colors">
                   Explore academics →
                 </Link>
               </article>

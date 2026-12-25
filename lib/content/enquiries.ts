@@ -3,6 +3,7 @@ import path from "node:path";
 import { randomBytes, randomUUID } from "node:crypto";
 import { z } from "zod";
 import { writeJsonAtomic } from "./store";
+import { readDoc, writeDoc } from "./db";
 import { phoneSchema } from "./schema";
 
 export const GRADES = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"] as const;
@@ -32,9 +33,20 @@ export type Enquiry = z.infer<typeof enquirySchema>;
 const enquiriesFile = () =>
   path.join(process.env.DATA_DIR ?? path.join(process.cwd(), "data"), "enquiries.json");
 
+async function persist(all: Enquiry[]): Promise<void> {
+  await writeDoc("enquiries", all).catch(() => {});
+  await writeJsonAtomic(enquiriesFile(), all);
+}
+
 async function readAll(): Promise<Enquiry[]> {
+  const fromDb = await readDoc("enquiries").catch(() => null);
+  if (fromDb !== null) {
+    const parsed = z.array(enquirySchema).safeParse(JSON.parse(fromDb));
+    return parsed.success ? parsed.data : [];
+  }
   try {
     const parsed = z.array(enquirySchema).safeParse(JSON.parse(await fs.readFile(enquiriesFile(), "utf8")));
+    if (parsed.success) await writeDoc("enquiries", parsed.data).catch(() => {});
     return parsed.success ? parsed.data : [];
   } catch {
     return [];
@@ -58,12 +70,16 @@ export async function addEnquiry(input: EnquiryInput): Promise<Enquiry> {
     receivedAt: new Date().toISOString(),
   };
   all.push(entry);
-  await writeJsonAtomic(enquiriesFile(), all);
+  await persist(all);
   return entry;
 }
 
 export async function listEnquiries(): Promise<Enquiry[]> {
-  return (await readAll()).sort((a, b) => b.receivedAt.localeCompare(a.receivedAt));
+  const all = await readAll();
+  return all
+    .map((entry, index) => ({ entry, index }))
+    .sort((a, b) => b.entry.receivedAt.localeCompare(a.entry.receivedAt) || b.index - a.index)
+    .map(({ entry }) => entry);
 }
 
 export async function setEnquiryStatus(id: string, status: "new" | "read"): Promise<Enquiry | null> {
@@ -71,7 +87,7 @@ export async function setEnquiryStatus(id: string, status: "new" | "read"): Prom
   const entry = all.find((e) => e.id === id);
   if (!entry) return null;
   entry.status = status;
-  await writeJsonAtomic(enquiriesFile(), all);
+  await persist(all);
   return entry;
 }
 
@@ -79,6 +95,6 @@ export async function deleteEnquiry(id: string): Promise<boolean> {
   const all = await readAll();
   const next = all.filter((e) => e.id !== id);
   if (next.length === all.length) return false;
-  await writeJsonAtomic(enquiriesFile(), next);
+  await persist(next);
   return true;
 }

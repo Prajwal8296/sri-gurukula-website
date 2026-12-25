@@ -3,6 +3,7 @@ import { cacheTag } from "next/cache";
 import path from "node:path";
 import { contentSchema, type Content } from "./schema";
 import { defaultContent } from "./defaults";
+import { readDoc, writeDoc } from "./db";
 
 export type ContentRead = {
   content: Content;
@@ -37,8 +38,18 @@ type RawRead =
   | { state: "ok"; data: unknown };
 
 async function readRaw(): Promise<RawRead> {
+  const fromDb = await readDoc("site").catch(() => null);
+  if (fromDb !== null) {
+    try {
+      return { state: "ok", data: JSON.parse(fromDb) };
+    } catch (error) {
+      return { state: "corrupt", error: (error as Error)?.message ?? String(error) };
+    }
+  }
   try {
-    return { state: "ok", data: JSON.parse(await fs.readFile(contentFile(), "utf8")) };
+    const data = JSON.parse(await fs.readFile(contentFile(), "utf8"));
+    await writeDoc("site", data).catch(() => {});
+    return { state: "ok", data };
   } catch (error) {
     const code = (error as NodeJS.ErrnoException)?.code;
     if (code === "ENOENT") return { state: "missing" };
@@ -70,6 +81,7 @@ export async function saveContent(patch: unknown): Promise<SaveResult> {
       errors: parsed.error.issues.map((i) => `${i.path.join(".") || "content"}: ${i.message}`),
     };
   }
+  await writeDoc("site", parsed.data).catch(() => {});
   await writeJsonAtomic(contentFile(), parsed.data);
   return { ok: true, content: parsed.data };
 }

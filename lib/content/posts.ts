@@ -3,6 +3,7 @@ import path from "node:path";
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
 import { writeJsonAtomic } from "./store";
+import { readDoc, writeDoc } from "./db";
 import {
   postInputSchema,
   postPatchSchema,
@@ -16,9 +17,20 @@ export type { Post, PostCategory, PostInput } from "./post-schema";
 
 const postsFile = () => path.join(process.env.DATA_DIR ?? path.join(process.cwd(), "data"), "posts.json");
 
+async function persist(all: Post[]): Promise<void> {
+  await writeDoc("posts", all).catch(() => {});
+  await writeJsonAtomic(postsFile(), all);
+}
+
 async function readAll(): Promise<Post[]> {
+  const fromDb = await readDoc("posts").catch(() => null);
+  if (fromDb !== null) {
+    const parsed = z.array(postSchema).safeParse(JSON.parse(fromDb));
+    return parsed.success ? parsed.data : [];
+  }
   try {
     const parsed = z.array(postSchema).safeParse(JSON.parse(await fs.readFile(postsFile(), "utf8")));
+    if (parsed.success) await writeDoc("posts", parsed.data).catch(() => {});
     return parsed.success ? parsed.data : [];
   } catch {
     return [];
@@ -81,7 +93,7 @@ export async function createPost(input: PostInput): Promise<Post> {
   };
   const all = await readAll();
   all.push(post);
-  await writeJsonAtomic(postsFile(), all);
+  await persist(all);
   return post;
 }
 
@@ -91,7 +103,7 @@ export async function updatePost(id: string, patch: Partial<PostInput>): Promise
   if (!post) return null;
   const validated = postPatchSchema.parse(patch);
   Object.assign(post, validated, { updatedAt: new Date().toISOString() });
-  await writeJsonAtomic(postsFile(), all);
+  await persist(all);
   return post;
 }
 
@@ -99,7 +111,7 @@ export async function deletePost(id: string): Promise<boolean> {
   const all = await readAll();
   const next = all.filter((p) => p.id !== id);
   if (next.length === all.length) return false;
-  await writeJsonAtomic(postsFile(), next);
+  await persist(next);
   return true;
 }
 

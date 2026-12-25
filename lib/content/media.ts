@@ -4,6 +4,7 @@ import { randomUUID } from "node:crypto";
 import { z } from "zod";
 import { cacheTag } from "next/cache";
 import { writeJsonAtomic } from "./store";
+import { readDoc, writeDoc } from "./db";
 
 export const mediaEntrySchema = z.object({
   id: z.string().uuid(),
@@ -25,9 +26,20 @@ export const uploadDir = () => process.env.UPLOAD_DIR ?? path.join(process.cwd()
 const indexFile = () =>
   path.join(process.env.DATA_DIR ?? path.join(process.cwd(), "data"), "media.json");
 
+async function persist(index: MediaEntry[]): Promise<void> {
+  await writeDoc("media", index).catch(() => {});
+  await writeJsonAtomic(indexFile(), index);
+}
+
 async function readIndex(): Promise<MediaEntry[]> {
+  const fromDb = await readDoc("media").catch(() => null);
+  if (fromDb !== null) {
+    const parsed = indexSchema.safeParse(JSON.parse(fromDb));
+    return parsed.success ? parsed.data : [];
+  }
   try {
     const parsed = indexSchema.safeParse(JSON.parse(await fs.readFile(indexFile(), "utf8")));
+    if (parsed.success) await writeDoc("media", parsed.data).catch(() => {});
     return parsed.success ? parsed.data : [];
   } catch {
     return [];
@@ -74,7 +86,7 @@ export async function addMedia(input: {
   };
   const index = await readIndex();
   index.push(entry);
-  await writeJsonAtomic(indexFile(), index);
+  await persist(index);
   return entry;
 }
 
@@ -86,7 +98,7 @@ export async function updateMedia(
   const entry = index.find((e) => e.id === id);
   if (!entry) return null;
   Object.assign(entry, patch);
-  await writeJsonAtomic(indexFile(), index);
+  await persist(index);
   return entry;
 }
 
@@ -98,7 +110,7 @@ export async function deleteMedia(id: string): Promise<{ removedFile: boolean }>
     .rm(path.join(uploadDir(), path.basename(entry.file)), { force: true })
     .then(() => true)
     .catch(() => false);
-  await writeJsonAtomic(indexFile(), index.filter((e) => e.id !== id));
+  await persist(index.filter((e) => e.id !== id));
   return { removedFile };
 }
 

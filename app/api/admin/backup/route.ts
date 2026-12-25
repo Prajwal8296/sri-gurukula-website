@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { promises as fs } from "node:fs";
+
 import path from "node:path";
 
 const FILES: Record<string, string> = {
@@ -14,7 +14,10 @@ export async function GET(request: Request) {
 
   const dir = process.env.DATA_DIR ?? path.join(process.cwd(), "data");
   try {
-    const data = await fs.readFile(path.join(dir, name), "utf8");
+    const { readDocRawOrFile } = await import("@/lib/content/db");
+    const docName = key === "site" ? "site" : "media";
+    const data = await readDocRawOrFile(docName, path.join(dir, name));
+    if (!data) throw new Error("missing");
     return new NextResponse(data, {
       headers: {
         "Content-Type": "application/json",

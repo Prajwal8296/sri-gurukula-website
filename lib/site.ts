@@ -83,6 +83,7 @@ export const programs = [
     detail:
       "A full CBSE academic programme with structured learning, activity-based classrooms, sports and co-curricular exposure, for families in and around Davangere.",
     icon: "/images/icon-course.png",
+    href: "/academics#curriculum",
   },
   {
     name: "Residential School",
@@ -90,6 +91,7 @@ export const programs = [
     detail:
       "A disciplined, caring boarding life with supervised study, balanced routines, nutritious dining and round-the-clock wardens, for students from across the region.",
     icon: "/images/icon-house.png",
+    href: "/residential#hostel",
   },
   {
     name: "IIT & NEET Foundation",
@@ -97,6 +99,7 @@ export const programs = [
     detail:
       "Focused foundation coaching alongside the regular curriculum, with weekly exams, extended study hours and mentor support for aspirants.",
     icon: "/images/icon-learning.png",
+    href: "/academics#curriculum",
   },
 ];
 
