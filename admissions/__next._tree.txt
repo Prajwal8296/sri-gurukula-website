@@ -1,7 +1,7 @@
-:HL["/sri-gurukula-website/_next/static/chunks/3edrrto9dsgh9.css","style"]
+:HL["/sri-gurukula-website/_next/static/chunks/0uhstkyycql31.css","style"]
 :HL["/sri-gurukula-website/_next/static/media/19aef686ddb8492e-s.p.1c8me54rqu-l-.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/sri-gurukula-website/_next/static/media/5fd7973b8c30a072-s.p.2dc6rl40b_ewt.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/sri-gurukula-website/_next/static/media/c5f006ccf96c15fe-s.p.0a0h245ktd4x0.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/sri-gurukula-website/_next/static/media/847f11191e4cc723-s.p.20g7yv9ejdzt_.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"admissions","h":96,"c":"$Q2"}]]
-0:{"b":"mq_QoJYyrYh5UrEIaB-Qk","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"-8f4IlBE5Y3mgANpDKDfV","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

@@ -3,7 +3,7 @@
 5:"/sri-gurukula-website/_next/static/chunks/2hac0xgzvrdvh.js"
 6:"/sri-gurukula-website/_next/static/chunks/0uzaq17iav0av.js"
 7:"/sri-gurukula-website/_next/static/chunks/1bllj059w5gnr.js"
-8:"/sri-gurukula-website/_next/static/chunks/16p-3o2t2kxkn.js"
+8:"/sri-gurukula-website/_next/static/chunks/21s26-orb044m.js"
 9:I[39756,["$4","$5","$6","$7","$8"],"default"]
 a:I[37457,["$4","$5","$6","$7","$8"],"default"]
 e:I[97367,["$4","$5","$6","$7","$8"],"OutletBoundary"]
@@ -13,14 +13,14 @@ f:"$Sreact.suspense"
 14:"MetadataBoundary"
 15:I[97367,["$4","$5","$6","$7","$8"],"$14"]
 17:I[68027,["$4","$5","$6","$7","$8"],"default",1]
-:HL["/sri-gurukula-website/_next/static/chunks/3edrrto9dsgh9.css","style"]
+:HL["/sri-gurukula-website/_next/static/chunks/0uhstkyycql31.css","style"]
 :HL["/sri-gurukula-website/_next/static/media/19aef686ddb8492e-s.p.1c8me54rqu-l-.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/sri-gurukula-website/_next/static/media/5fd7973b8c30a072-s.p.2dc6rl40b_ewt.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/sri-gurukula-website/_next/static/media/c5f006ccf96c15fe-s.p.0a0h245ktd4x0.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/sri-gurukula-website/_next/static/media/847f11191e4cc723-s.p.20g7yv9ejdzt_.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 b:X
 c:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Ld",null,["$","$Le",null,{"children":["$","$f",null,{"name":"Next.MetadataOutlet","children":"$@10"}]}]]}],"p":false,"v":null}}]]
 3:[["children",{"s":"residential","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L9",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$La",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$b"},"c":"$Qc"}]]
-0:{"P":null,"c":["","residential"],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/sri-gurukula-website/_next/static/chunks/3edrrto9dsgh9.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/sri-gurukula-website/_next/static/chunks/14t6jq330z2_4.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/sri-gurukula-website/_next/static/chunks/2hac0xgzvrdvh.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/sri-gurukula-website/_next/static/chunks/0uzaq17iav0av.js","async":true,"nonce":"$undefined"}],["$","script","script-3",{"src":"/sri-gurukula-website/_next/static/chunks/1bllj059w5gnr.js","async":true,"nonce":"$undefined"}],["$","script","script-4",{"src":"/sri-gurukula-website/_next/static/chunks/16p-3o2t2kxkn.js","async":true,"nonce":"$undefined"}]],"$L2"]}],"p":false,"v":null},"c":"$Q3"},"h":{"r":["$","$1","h",{"children":[null,["$","$L12",null,{"children":"$L13"}],["$","$L15",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$f",null,{"name":"Next.Metadata","children":"$L16"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$17",[["$","link","0",{"rel":"stylesheet","href":"/sri-gurukula-website/_next/static/chunks/3edrrto9dsgh9.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"mq_QoJYyrYh5UrEIaB-Qk"}
+0:{"P":null,"c":["","residential"],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/sri-gurukula-website/_next/static/chunks/0uhstkyycql31.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/sri-gurukula-website/_next/static/chunks/14t6jq330z2_4.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/sri-gurukula-website/_next/static/chunks/2hac0xgzvrdvh.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/sri-gurukula-website/_next/static/chunks/0uzaq17iav0av.js","async":true,"nonce":"$undefined"}],["$","script","script-3",{"src":"/sri-gurukula-website/_next/static/chunks/1bllj059w5gnr.js","async":true,"nonce":"$undefined"}],["$","script","script-4",{"src":"/sri-gurukula-website/_next/static/chunks/21s26-orb044m.js","async":true,"nonce":"$undefined"}]],"$L2"]}],"p":false,"v":null},"c":"$Q3"},"h":{"r":["$","$1","h",{"children":[null,["$","$L12",null,{"children":"$L13"}],["$","$L15",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$f",null,{"name":"Next.Metadata","children":"$L16"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$17",[["$","link","0",{"rel":"stylesheet","href":"/sri-gurukula-website/_next/static/chunks/0uhstkyycql31.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"-8f4IlBE5Y3mgANpDKDfV"}
 18:I[13293,["$4","$5","$6","$7","$8"],"Header"]
 19:I[76841,["$4","$5","$6","$7","$8"],"Footer"]
 1a:I[2575,["$4","$5","$6","$7","$8"],"WhatsAppButton"]
