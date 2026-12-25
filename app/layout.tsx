@@ -92,6 +92,10 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <WhatsAppButton number={content.school.whatsapp ?? ""} />
         <MobileCallBar phone={content.school.phones[0] ?? ""} />
         <Suspense fallback={null}><AnalyticsBeacon /></Suspense>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schoolSchema) }}
+        />
       </body>
     </html>
   );
