@@ -12,7 +12,6 @@ const quickLinks = [
   { label: "Admissions", href: "/admissions" },
   { label: "Gallery", href: "/gallery" },
   { label: "News & Events", href: "/news" },
-  { label: "Downloads", href: "/downloads" },
   { label: "Results & Toppers", href: "/results" },
   { label: "Alumni", href: "/alumni" },
   { label: "Transport Routes", href: "/transport" },

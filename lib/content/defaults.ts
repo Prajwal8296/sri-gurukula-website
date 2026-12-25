@@ -49,5 +49,12 @@ export const defaultContent: Content = {
   hostelGroups,
   results: [],
   alumni: [],
-  transportRoutes: [],
+  transportRoutes: [
+    {
+      route: "Route 1",
+      busNumber: "Bus 1",
+      timing: "Morning & evening",
+      stops: ["Davangere", "Lokikere Main Road", "Thurchaghatta Village"],
+    },
+  ],
 };

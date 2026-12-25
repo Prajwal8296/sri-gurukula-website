@@ -3,7 +3,6 @@ import { revalidatePath, revalidateTag } from "next/cache";
 import { z } from "zod";
 import { deleteMedia, updateMedia } from "@/lib/content/media";
 import { isSameOrigin } from "@/lib/http";
-import { hasRole } from "@/lib/auth";
 
 const patchSchema = z
   .object({
@@ -15,7 +14,6 @@ const patchSchema = z
 
 export async function PATCH(request: Request, { params }: { params: Promise<{ id: string }> }) {
   if (!isSameOrigin(request)) return NextResponse.json({ error: "Cross-origin request refused" }, { status: 403 });
-  if (!hasRole(request, "editor")) return NextResponse.json({ error: "This action needs a higher admin role." }, { status: 403 });
 
   const { id } = await params;
   const patch = patchSchema.safeParse(await request.json().catch(() => null));
@@ -32,7 +30,6 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
 
 export async function DELETE(request: Request, { params }: { params: Promise<{ id: string }> }) {
   if (!isSameOrigin(request)) return NextResponse.json({ error: "Cross-origin request refused" }, { status: 403 });
-  if (!hasRole(request, "editor")) return NextResponse.json({ error: "This action needs a higher admin role." }, { status: 403 });
 
   const { id } = await params;
   const result = await deleteMedia(id);

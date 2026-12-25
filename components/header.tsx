@@ -9,7 +9,7 @@ import { ScrollProgress } from "@/components/motion";
 import { useLang } from "@/components/lang-provider";
 
 export function Header({ contact }: { contact: { phones: string[]; email: string } }) {
-  const { lang, toggle, navLabel, t } = useLang();
+  const { navLabel, t } = useLang();
   const [open, setOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -37,14 +37,6 @@ export function Header({ contact }: { contact: { phones: string[]; email: string
             <a className="hover:text-gold transition-colors truncate" href={`mailto:${contact.email}`}>
               {contact.email}
             </a>
-            <button
-              type="button"
-              onClick={toggle}
-              aria-label={lang === "en" ? "Switch to Kannada" : "Switch to English"}
-              className="shrink-0 rounded-full border border-white/30 px-2.5 py-1 text-[11px] font-medium hover:bg-white/10 transition-colors"
-            >
-              {lang === "en" ? "ಕನ್ನಡ" : "English"}
-            </button>
           </span>
         </div>
       </div>
@@ -92,6 +84,24 @@ export function Header({ contact }: { contact: { phones: string[]; email: string
             </svg>
           </button>
         </div>
+      </div>
+
+      <div className="hidden lg:block border-t border-brand/10 bg-mist/80">
+        <nav aria-label="More school pages" className="mx-auto flex max-w-7xl items-center gap-8 px-4">
+          {[
+            { label: "Results & Toppers", href: "/results" },
+            { label: "Alumni", href: "/alumni" },
+            { label: "Transport Routes", href: "/transport" },
+          ].map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="py-2 text-[11px] font-medium uppercase tracking-[0.18em] text-brand-strong/80 hover:text-accent-strong transition-colors"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
       </div>
 
       <SideDrawer

@@ -87,6 +87,7 @@ export const contentSchema = z.object({
   transportRoutes: z.array(
     z.object({
       route: z.string().min(1),
+      busNumber: z.string().default(""),
       timing: z.string(),
       stops: z.array(z.string()),
     })

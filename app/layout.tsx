@@ -5,7 +5,6 @@ import "./globals.css";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { MobileCallBar, WhatsAppButton } from "@/components/contact-actions";
-import { LangProvider } from "@/components/lang-provider";
 import { AnalyticsBeacon } from "@/components/analytics-beacon";
 import { getCachedContent as getContent } from "@/lib/content/store";
 
@@ -68,11 +67,9 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
-        <LangProvider>
-          <Header contact={{ phones: content.school.phones, email: content.school.email }} />
-          <main id="main" className="flex-1">{children}</main>
-          <Footer school={content.school} />
-        </LangProvider>
+        <Header contact={{ phones: content.school.phones, email: content.school.email }} />
+        <main id="main" className="flex-1">{children}</main>
+        <Footer school={content.school} />
         <div className="h-14 bg-forest lg:hidden" aria-hidden="true" />
         <WhatsAppButton number={content.school.whatsapp ?? ""} />
         <MobileCallBar phone={content.school.phones[0] ?? ""} />

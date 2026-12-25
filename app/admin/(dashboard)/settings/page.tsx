@@ -4,12 +4,10 @@ import { connection } from "next/server";
 export const instant = false;
 import { getContent } from "@/lib/content/store";
 import { listMedia } from "@/lib/content/media";
-import { listAccountsSafe } from "@/lib/auth";
 
 export default async function AdminSettingsPage() {
   await connection();
   const [read, media] = await Promise.all([getContent(), listMedia()]);
-  const accounts = listAccountsSafe();
   const bytes = media.reduce((n, m) => n + m.size, 0);
 
   return (
@@ -58,24 +56,6 @@ export default async function AdminSettingsPage() {
             computer that runs the website (in <code className="font-mono text-xs">.env.local</code> or the server settings). Change it there and
             restart the site. Keep <code className="font-mono text-xs">SESSION_SECRET</code> secret too; changing it signs everyone out.
           </p>
-        </section>
-
-        <section className="rounded-sm border border-brand/10 bg-white p-5 lg:col-span-2">
-          <h2 className="font-display text-xl text-brand-strong">Admin accounts</h2>
-          <p className="mt-2 text-sm text-ink/60 leading-relaxed">
-            Accounts come from the server environment (<code className="font-mono text-xs">ADMIN_USERS=user:password:role,…</code>),
-            plus the legacy <code className="font-mono text-xs">ADMIN_PASSWORD</code> as the <strong>admin</strong> account.
-            Roles: <strong>admin</strong> (everything incl. backup), <strong>editor</strong> (media, content, posts, enquiries), <strong>viewer</strong> (view only).
-          </p>
-          <ul className="mt-3 divide-y divide-brand/10">
-            {accounts.map((a) => (
-              <li key={a.user} className="flex items-center justify-between py-2 text-sm">
-                <span className="text-ink/80">{a.user}</span>
-                <span className="rounded-full bg-mist px-2.5 py-1 text-[11px] font-medium uppercase tracking-wide text-brand">{a.role}</span>
-              </li>
-            ))}
-            {!accounts.length ? <li className="py-2 text-sm text-accent-strong">No accounts configured — set ADMIN_PASSWORD or ADMIN_USERS.</li> : null}
-          </ul>
         </section>
 
         <section className="rounded-sm border border-brand/10 bg-white p-5 lg:col-span-2">

@@ -1,4 +1,5 @@
 import { CtaBand, PageIntro, SectionHeading } from "@/components/ui";
+import { RouteMap } from "@/components/route-map";
 import { getCachedContent as getContent } from "@/lib/content/store";
 
 export const metadata = {
@@ -40,28 +41,18 @@ export default async function TransportPage() {
           <div className="mt-14">
             <SectionHeading eyebrow="Routes" title="Bus routes & pickup stops" lede="Route timings are indicative; the office confirms your nearest pickup point on admission." />
             {routes.length ? (
-              <div className="mt-8 grid gap-5 lg:grid-cols-2">
+              <div className="mt-8 space-y-6">
                 {routes.map((r, i) => (
-                  <article key={`${r.route}-${i}`} className="rounded-sm border border-brand/10 bg-white p-5 sm:p-6">
-                    <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <h3 className="font-display text-xl text-brand-strong">{r.route}</h3>
-                      {r.timing ? <span className="text-xs uppercase tracking-wider text-accent-strong">{r.timing}</span> : null}
-                    </div>
-                    {r.stops.filter(Boolean).length ? (
-                      <ol className="mt-4 flex flex-wrap gap-2">
-                        {r.stops.filter(Boolean).map((stop) => (
-                          <li key={stop} className="rounded-full bg-mist px-3 py-1.5 text-xs text-ink/70">
-                            {stop}
-                          </li>
-                        ))}
-                      </ol>
-                    ) : null}
-                  </article>
+                  <RouteMap key={`${r.route}-${i}`} route={r} />
                 ))}
+                <p className="text-xs text-ink/45">
+                  Schematic route map. Tap a bus (or “Run the route”) to travel from the first stop to the school —
+                  the ★ marks the destination.
+                </p>
               </div>
             ) : (
               <p className="mt-8 rounded-sm border border-dashed border-brand/20 bg-mist p-8 text-center text-sm text-ink/55">
-                Route lists will be published here by the office. For your nearest pickup point, please contact the office.
+                Route maps will be published here by the office. For your nearest pickup point, please contact the office.
               </p>
             )}
           </div>

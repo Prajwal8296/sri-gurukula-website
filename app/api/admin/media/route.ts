@@ -4,7 +4,6 @@ import { addMedia, listMedia } from "@/lib/content/media";
 import { validateUpload } from "@/lib/content/upload";
 import sharp from "sharp";
 import { isSameOrigin } from "@/lib/http";
-import { hasRole } from "@/lib/auth";
 
 export async function GET() {
   return NextResponse.json({ media: await listMedia() });
@@ -12,7 +11,6 @@ export async function GET() {
 
 export async function POST(request: Request) {
   if (!isSameOrigin(request)) return NextResponse.json({ error: "Cross-origin request refused" }, { status: 403 });
-  if (!hasRole(request, "editor")) return NextResponse.json({ error: "This action needs a higher admin role." }, { status: 403 });
 
   const form = await request.formData().catch(() => null);
   if (!form) return NextResponse.json({ error: "Expected multipart form data" }, { status: 400 });

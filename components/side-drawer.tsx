@@ -12,7 +12,6 @@ const extraLinks = [
   { label: "Results & Toppers", href: "/results" },
   { label: "Alumni", href: "/alumni" },
   { label: "Transport Routes", href: "/transport" },
-  { label: "Downloads", href: "/downloads" },
 ];
 
 export function SideDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {

@@ -269,11 +269,12 @@ export function ContentEditor({ initial }: { initial: Content }) {
           label="Transport routes"
           items={content.transportRoutes}
           onChange={(transportRoutes) => set("transportRoutes", transportRoutes)}
-          makeItem={() => ({ route: "", timing: "", stops: [""] })}
+          makeItem={() => ({ route: "", busNumber: "", timing: "", stops: [""] })}
           renderItem={(r, update) => (
             <div className="space-y-3">
               <div className="grid gap-3 sm:grid-cols-2">
                 <Field label="Route name" value={r.route} onChange={(route) => update({ route })} />
+                <Field label="Bus number" value={r.busNumber ?? ""} onChange={(busNumber) => update({ busNumber })} />
                 <Field label="Timing" value={r.timing} onChange={(timing) => update({ timing })} />
               </div>
               <StringListEditor label="Pickup stops" items={r.stops} onChange={(stops) => update({ stops })} />

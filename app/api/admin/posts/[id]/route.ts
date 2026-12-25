@@ -3,7 +3,6 @@ import { revalidatePath, revalidateTag } from "next/cache";
 import { z } from "zod";
 import { deletePost, postPatchSchema, updatePost } from "@/lib/content/posts";
 import { isSameOrigin } from "@/lib/http";
-import { hasRole } from "@/lib/auth";
 
 function invalidate() {
   revalidateTag("site-posts", { expire: 0 });
@@ -13,7 +12,6 @@ function invalidate() {
 
 export async function PATCH(request: Request, { params }: { params: Promise<{ id: string }> }) {
   if (!isSameOrigin(request)) return NextResponse.json({ error: "Cross-origin request refused" }, { status: 403 });
-  if (!hasRole(request, "editor")) return NextResponse.json({ error: "This action needs a higher admin role." }, { status: 403 });
 
   const { id } = await params;
   const parsed = postPatchSchema.safeParse(await request.json().catch(() => null));
@@ -34,7 +32,6 @@ const idSchema = z.string().uuid();
 
 export async function DELETE(request: Request, { params }: { params: Promise<{ id: string }> }) {
   if (!isSameOrigin(request)) return NextResponse.json({ error: "Cross-origin request refused" }, { status: 403 });
-  if (!hasRole(request, "editor")) return NextResponse.json({ error: "This action needs a higher admin role." }, { status: 403 });
 
   const { id } = await params;
   if (!idSchema.safeParse(id).success) return NextResponse.json({ error: "Invalid id" }, { status: 400 });

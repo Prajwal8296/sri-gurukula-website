@@ -24,7 +24,7 @@ export function SectionNav({ sections }: { sections: Section[] }) {
   }, [sections]);
 
   return (
-    <aside aria-label="On this page" className="hidden lg:block sticky top-32 self-start">
+    <aside aria-label="On this page" className="hidden lg:block sticky top-44 self-start">
       <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-ink/50">On this page</p>
       <nav aria-label="Sections of this page" className="mt-3 border-l border-brand/15">
         <ul className="space-y-0.5">
