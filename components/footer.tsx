@@ -89,14 +89,18 @@ export function Footer({ school }: { school: Content["school"] }) {
             <Link href="/contact" className="hover:text-white transition-colors">
               {school.address}
             </Link>
-            <span aria-hidden="true" className="text-white/30">·</span>
-            <Link
-              href="/admin/login"
-              aria-label={t("officeLogin")}
-              className="text-white/60 hover:text-gold transition-colors"
-            >
-              {t("office")}
-            </Link>
+            {process.env.NEXT_PUBLIC_STATIC_EXPORT !== "1" ? (
+              <>
+                <span aria-hidden="true" className="text-white/30">·</span>
+                <Link
+                  href="/admin/login"
+                  aria-label={t("officeLogin")}
+                  className="text-white/60 hover:text-gold transition-colors"
+                >
+                  {t("office")}
+                </Link>
+              </>
+            ) : null}
           </span>
         </div>
       </div>

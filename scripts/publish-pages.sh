@@ -82,7 +82,7 @@ for f in ["app/news/page.tsx", "app/gallery/page.tsx"]:
 PYEOF
 
 echo "==> building static export"
-npm run build
+NEXT_PUBLIC_STATIC_EXPORT=1 npm run build
 
 echo "==> prefixing public asset paths for the Pages subpath"
 python3 - "$BASE_PATH" <<'PYEOF'
