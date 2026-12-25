@@ -52,7 +52,23 @@ npm run start -- -p 3100
 - Run behind HTTPS (host proxy or reverse proxy, e.g. Caddy/Nginx) so cookies are secure.
 - Back up `data/` + `public/uploads/` regularly (Admin → Settings also offers JSON downloads).
 
-## Option C — Static export (not supported)
+## Option C — GitHub Pages static snapshot (public pages only)
+
+GitHub Pages cannot run the dashboard/API, but it can host a static snapshot
+of the public pages 24×7 with no server of your own:
+
+1. Run `./scripts/publish-pages.sh` (builds a static export in a scratch copy
+   and pushes it to the `gh-pages` branch).
+2. Once, in the GitHub repo: **Settings → Pages → Source: Deploy from a branch
+   → `gh-pages` / (root) → Save**.
+3. Site goes live at `https://<user>.github.io/<repo>/` within a minute.
+
+Limitations: admin dashboard, enquiry form backend, uploads and analytics do
+not work on Pages (the form falls back to email/call options); gallery/news
+category filters show “All”; content updates need a re-run of the script.
+Use this for a public preview — keep Option B for the live school site.
+
+## Option D — Static export (not supported)
 
 `next export` outputs are not used in this project because the dashboard needs
 server routes (`/api/admin/*`, `/admin/*`). Don’t deploy it this way.
